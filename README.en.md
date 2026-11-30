@@ -332,6 +332,13 @@ No. The repository holds guide data and the viewer code only.
 
 ## Changelog
 
+### v1.11.3 — 2026-11-30 · Separate counting for form changes (← devolve / → evolve / ⇄ form)
+
+- Card counters now use three directional marks: `←` pre-evolutions, `→` evolutions, `⇄` same-stage form changes — each counted separately, never mixed
+- Same-stage form changes are no longer counted as evolutions / de-evolutions: 18 form pairs across 31 cards, and `⇄` appears only when a form change exists (e.g. No.416 Imperialdramon DM goes from `↑1 ↓2` to `←1 →1 ⇄1`)
+- The detail page splits the same way: pre-evolutions `←N`, evolutions `→N`, form changes `⇄N`, consistent with the "Form change (same stage)" group below
+- Colours kept distinct (devolve pink / evolve green / form violet); hover hints added for zh / en / ja
+
 ### v1.11.2 — 2026-11-28 · Fix mobile detail drawer that could not scroll to the bottom
 
 - The drawer is now a fixed `100dvh` flex column with `#dbody` as its only inner scroll area, fixing the mobile drawer being stretched by content and unable to reach the bottom
