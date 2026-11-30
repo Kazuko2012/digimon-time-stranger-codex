@@ -332,6 +332,12 @@ No. The repository holds guide data and the viewer code only.
 
 ## Changelog
 
+### v1.11.4 — 2026-11-30 · Counter icons unified as line SVGs
+
+- `← / → / ⇄` no longer rely on font glyphs (`⇄` renders as a heavy double arrow in many fonts and clashed with the thin `←` `→`), replaced with inline SVGs on the same 14×14 grid and 1.5 stroke
+- Cards and the detail page share one icon set, with matched baseline and spacing; colours inherit from the text in both light and night themes
+- Sizes and colour meaning unchanged: devolve pink, evolve green, form violet
+
 ### v1.11.3 — 2026-11-30 · Separate counting for form changes (← devolve / → evolve / ⇄ form)
 
 - Card counters now use three directional marks: `←` pre-evolutions, `→` evolutions, `⇄` same-stage form changes — each counted separately, never mixed

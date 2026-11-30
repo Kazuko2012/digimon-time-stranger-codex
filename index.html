@@ -135,7 +135,9 @@ body.light .ghbtn:hover{border-color:var(--cyan);color:#0d2a44}
 .card .bot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;position:relative;z-index:2}
 .badge{font-size:10.5px;padding:2.5px 8px;border-radius:6px;letter-spacing:.04em;border:1px solid transparent;white-space:nowrap}
 .attr{font-size:10.5px;padding:2.5px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.18)}
-.links{margin-left:auto;font-size:11px;color:#7f93b6;display:flex;gap:7px}
+.links{margin-left:auto;font-size:11px;color:#7f93b6;display:flex;gap:7px;align-items:center}
+.links .u,.links .d,.links .f{display:inline-flex;align-items:center;gap:2.5px}
+.ic{width:12px;height:12px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .links .u{color:#ff9ec0}.links .d{color:#69e0a8}
 .links .f{color:#b39cff;font-weight:600}
 .empty{padding:60px 0;text-align:center;color:var(--sub)}
@@ -187,7 +189,8 @@ body.light .dview button.on{border-color:rgba(15,131,184,.65);background:rgba(15
 .mrow span{display:block;font-size:11px;color:var(--sub);letter-spacing:.06em}
 .mrow b{font-size:13.5px;font-weight:600;color:#eaf3ff}
 .mrow b.pd2{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px}
-.mrow b .ar{font-style:normal;margin-right:4px}
+.mrow b .ar{font-style:normal;display:inline-flex;align-items:center;margin-right:5px}
+.mrow b .ar .ic{width:13px;height:13px}
 .mrow b .ar.u{color:#ff9ec0}
 .mrow b .ar.d{color:#69e0a8}
 .mrow b .ar.f{color:#b39cff}
@@ -1440,7 +1443,7 @@ body.light .recenter{background:rgba(255,255,255,.94);color:#0d5f86;box-shadow:0
 
 <footer>
   数据来源：AppMedia《数码宝贝物语 时空异客》图鉴（工具页 / 究极体 / 超究极体 / DLC）。英文 / 日文名称与简介参考 digimon.net 官方图鉴。本页为离线整理版，仅供游戏攻略参考，版权归各权利人所有。<br>
-  <span id="buildver" style="opacity:.75">v1.11.3 · 构建 2026-11-30 · 卡片与图鉴页改用 ← 退化 / → 进化 / ⇄ 形态转换（形态不计入进化退化）</span><br><a href="https://github.com/Kazuko2012/digimon-time-stranger-codex" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">GitHub 仓库（源码 / 更新日志 / 问题反馈）</a>
+  <span id="buildver" style="opacity:.75">v1.11.4 · 构建 2026-11-30 · 计数图标统一为线性 SVG（← 退化 / → 进化 / ⇄ 形态转换）</span><br><a href="https://github.com/Kazuko2012/digimon-time-stranger-codex" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">GitHub 仓库（源码 / 更新日志 / 问题反馈）</a>
 </footer>
 
 <script>
@@ -1476,6 +1479,13 @@ const FORMSRC = {};
 N.forEach(d=>{ const m=((d.c||[]).find(t=>/^由「(.+)」切换形态$/.test(t))||'').match(/^由「(.+)」切换形态$/);
   if(m){ const sid=BYN[m[1]]; if(sid&&sid!==d.n) FORMSRC[d.n]=sid; } });
 /* 某只数码兽的同阶形态伙伴（来自 可退化自 / 可进化为 两个方向，各算一次） */
+/* 卡片 / 图鉴页统一线条图标：← 退化、→ 进化、⇄ 形态转换（同一网格、同一描边，避免字体符号风格不一致） */
+const ICV='viewBox="0 0 14 14" aria-hidden="true" focusable="false"';
+const IC={
+  l:'<svg class="ic" '+ICV+'><path d="M11.6 7H2.6"/><path d="M6.1 3.5 2.4 7l3.7 3.5"/></svg>',
+  r:'<svg class="ic" '+ICV+'><path d="M2.4 7h9"/><path d="M7.9 3.5 11.6 7l-3.7 3.5"/></svg>',
+  f:'<svg class="ic" '+ICV+'><path d="M8.3 4.4h4.5"/><path d="M10.7 2.4l2.1 2-2.1 2"/><path d="M5.7 9.6H1.2"/><path d="M3.3 7.6l-2.1 2 2.1 2"/></svg>'
+};
 const formOf=id=>{ const d=BY[id]; if(!d) return [];
   return [...new Set([...(d.x||[]),...(d.v||[])].filter(k=>k!==id&&isFormPair(id,k)))]; };
 const $ = s=>document.querySelector(s);
@@ -1766,7 +1776,7 @@ function render(){
       <div class="bot">
         <span class="badge" style="border-color:${sc}66;color:${sc};background:${sc}1a">${d.s}</span>
         <span class="attr" style="border-color:${ac}66;color:${ac};background:${ac}14">${d.a}</span>
-        <span class="links"><span class="u" title="可退化自（进化前）">←${vN}</span><span class="d" title="可进化为（进化后）">→${xN}</span>${fk?`<span class="f" title="形态转换（同阶）">⇄${fk}</span>`:''}</span>
+        <span class="links"><span class="u" title="可退化自（进化前）">${IC.l}${vN}</span><span class="d" title="可进化为（进化后）">${IC.r}${xN}</span>${fk?`<span class="f" title="形态转换（同阶）">${IC.f}${fk}</span>`:''}</span>
       </div>
     </article>`;
   }).join('');
@@ -2121,9 +2131,9 @@ function openDrawer(n, keepDL){
         const pl=pdLabel(d.p); const m=pl.match(/^(.*?)([（(])(.+)([）)])$/);
         return m?`<span class="pd-name">${m[1]}</span><span class="pd-add">${m[3]}</span>`:`<span class="pd-name">${pl}</span>`;
       })()}</b></div>
-      <div class="mrow"><span>可退化自</span><b><i class="ar u">←</i>${vN.length} 只</b></div>
-      <div class="mrow"><span>可进化为</span><b><i class="ar d">→</i>${xN.length} 只</b></div>
-      ${formList.length?`<div class="mrow"><span>形态转换</span><b class="fm"><i class="ar f">⇄</i>${formList.length} 只</b></div>`:''}
+      <div class="mrow"><span>可退化自</span><b><i class="ar u">${IC.l}</i>${vN.length} 只</b></div>
+      <div class="mrow"><span>可进化为</span><b><i class="ar d">${IC.r}</i>${xN.length} 只</b></div>
+      ${formList.length?`<div class="mrow"><span>形态转换</span><b class="fm"><i class="ar f">${IC.f}</i>${formList.length} 只</b></div>`:''}
     </div>
 
     ${dx.desc||''}
