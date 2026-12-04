@@ -332,6 +332,12 @@ No. The repository holds guide data and the viewer code only.
 
 ## Changelog
 
+### v1.11.5 — 2026-12-04 · Night mode lineage: dimmed nodes stay readable
+
+- In night mode, nodes outside the filter hit / hover chain used `opacity .16 + full grayscale`, which made text nearly disappear on the dark canvas; changed to `opacity .5 + half grayscale`, so names, numbers, stages and portraits remain legible while still clearly receding
+- Non-chain nodes during hover tracing go from `.16` to `.36` — still background, but no longer invisible
+- Light theme keeps its previous values (`.22 / .16`)
+
 ### v1.11.4 — 2026-11-30 · Counter icons unified as line SVGs
 
 - `← / → / ⇄` no longer rely on font glyphs (`⇄` renders as a heavy double arrow in many fonts and clashed with the thin `←` `→`), replaced with inline SVGs on the same 14×14 grid and 1.5 stroke
