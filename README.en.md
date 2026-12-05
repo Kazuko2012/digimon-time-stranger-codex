@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | **English** | [日本語](README.ja.md)
 
-An **offline field guide plus interactive evolution graph** for *Digimon Story: Time Stranger*: base stats, Lv.1 / Lv.99 values, species and elemental resistances, skills and in-game profile text for all 475 Digimon, plus a full evolution network of 1,109 relations. The whole site is **a single `index.html`** — no build step, no dependencies, works offline.
+An **offline field guide plus interactive evolution graph** for *Digimon Story: Time Stranger*: base stats, Lv.1 / Lv.99 values, species and elemental resistances, skills and in-game profile text for all 475 Digimon, plus a full evolution network of 1,115 relations. The whole site is **a single `index.html`** — no build step, no dependencies, works offline.
 
 | Entry | Link |
 |---|---|
@@ -40,7 +40,7 @@ An **offline field guide plus interactive evolution graph** for *Digimon Story: 
 
 In-game questions like "how do I evolve into this one", "what do I have to pass through to reach that", or "what else can this one become" are scattered across guide sites, wikis and forums — slow to search, buried under ads and tables. This project compresses all of it into one searchable, filterable, visualisable page:
 
-- **475 Digimon × 1,109 evolution relations** built in; any two of them can be resolved into a shortest evolution chain plus alternative routes of the same length;
+- **475 Digimon × 1,115 evolution relations** built in; any two of them can be resolved into a shortest evolution chain plus alternative routes of the same length;
 - **9 growth stages** (Baby I/II, Rookie, Champion, Ultimate, Mega, Ultra, Armor, Hybrid) colour-coded everywhere, so cards and the lineage graph are readable at a glance;
 - The detail drawer carries **Lv.1 / Lv.99 stats, Lv.99 stats per personality (★ marks the species' starting personality), species resistances, elemental resistance table, skill list and the original profile text**;
 - Full **Chinese / English / Japanese** localisation, with official names and profiles; the detail drawer can also switch language on its own;
