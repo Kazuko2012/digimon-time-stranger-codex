@@ -332,6 +332,19 @@ No. The repository holds guide data and the viewer code only.
 
 ## Changelog
 
+### v1.11.8 — 2026-12-05 · 6 wrong evolution links corrected against game data
+
+Cross-checked against the game's own unpacked tables (`Base/data/evolution.mbe/001_evolution_to.csv`, 1059 rows + 38 DLC rows), mapping internal ids to Field Guide numbers first: **all 1085 mappable game links exist here**; of the 36 extra links, 6 were wrong and have been removed.
+
+- Witchmon → Wisemon (in-game Wisemon only comes from Wizardmon / Sorcerimon / Revolmon)
+- Lopmon → Drimogemon
+- OmegaShoutmon → Hippogriffomon
+- UlforceVeedramon → Parallelmon
+- Callismon → Parallelmon
+- Parallelmon → Infermon (in-game it is one-way: Infermon / Dragomon → Parallelmon)
+
+Links 1121 → 1115; all 475 Digimon remain connected. The first two were mistakenly introduced by the v1.11.6 "completion" pass from two open-source projects and are now rolled back.
+
 ### v1.11.7 — 2026-12-05 · Route steps now labelled evolution / de-evolution
 
 User feedback: the 5-step route MetalGarurumon (364) → Dynasmon (355) "looks wrong".
