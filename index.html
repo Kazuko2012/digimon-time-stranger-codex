@@ -1456,7 +1456,7 @@ body.light .recenter{background:rgba(255,255,255,.94);color:#0d5f86;box-shadow:0
 
 <footer>
   数据来源：AppMedia《数码宝贝物语 时空异客》图鉴（工具页 / 究极体 / 超究极体 / DLC）。英文 / 日文名称与简介参考 digimon.net 官方图鉴。本页为离线整理版，仅供游戏攻略参考，版权归各权利人所有。<br>
-  <span id="buildver" style="opacity:.75">v1.11.8 · 构建 2026-12-05 · 按游戏解包数据校正 6 条错误进化链（1121 → 1115）</span><br><a href="https://github.com/Kazuko2012/digimon-time-stranger-codex" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">GitHub 仓库（源码 / 更新日志 / 问题反馈）</a>
+  <span id="buildver" style="opacity:.75">v1.11.9 · 构建 2026-12-05 · 编号搜索按 No. 升/降序排列</span><br><a href="https://github.com/Kazuko2012/digimon-time-stranger-codex" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">GitHub 仓库（源码 / 更新日志 / 问题反馈）</a>
 </footer>
 
 <script>
@@ -1707,6 +1707,8 @@ function hlName(t){
 function rankNum(list){
   const k=(kw||'').toLowerCase().replace(/^no\.?\s*/i,'').replace(/^#/,'');
   if(!/^\d+$/.test(k)) return list;
+  /* v1.11.9：编号搜索不再按「匹配位置」重排——否则搜 32 会先出 320-329 再出 032，且会覆盖「编号 ↓」的倒序 */
+  if(typeof sortMode!=='undefined' && (sortMode==='n'||sortMode==='number')) return list;
   const rank=d=>{const t=String(d.n).padStart(3,'0');return t===k?0:(t.startsWith(k)?1:2);};
   return list.slice().sort((a,b)=>rank(a)-rank(b)||a.n-b.n);
 }

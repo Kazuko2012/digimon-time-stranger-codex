@@ -332,6 +332,14 @@ No. The repository holds guide data and the viewer code only.
 
 ## Changelog
 
+### v1.11.9 — 2026-12-05 · Numeric search results ordered by No.
+
+Reported: searching "32" put 320–329 before 032.
+
+- Cause: numeric search applied a "match position" re-rank, pushing prefix matches (320–329) ahead of substring matches (032/132/232/332/432); it also overrode the "No. ↓" descending order
+- Now numeric mode sorts purely by No. ascending/descending: "32" gives 032, 132, 232, 320…329, 332, 432
+- The drawer's previous/next buttons and Enter-to-open follow the same order
+
 ### v1.11.8 — 2026-12-05 · 6 wrong evolution links corrected against game data
 
 Cross-checked against the game's own unpacked tables (`Base/data/evolution.mbe/001_evolution_to.csv`, 1059 rows + 38 DLC rows), mapping internal ids to Field Guide numbers first: **all 1085 mappable game links exist here**; of the 36 extra links, 6 were wrong and have been removed.
