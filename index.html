@@ -288,6 +288,18 @@ body.light .dpfbtn{background:#fff;color:#1b4a6b;border-color:rgba(15,131,184,.4
 .pres.compact .pstep .tx .cc{font-size:11.5px;margin-top:1px;line-height:1.45}
 .pres.compact .parrow{margin:0 0 1px 24px;font-size:10px}
 .parrow{color:var(--cyan);font-size:11px;line-height:1.2;margin:0 0 2px 26px;opacity:.75}
+/* v1.11.7：退化跳用橙色反向标识，与进化区分 */
+.parrow.down{color:#ffab5c;opacity:.95}
+.phead b.pd{color:#ffab5c}
+.pstep.pdown{border-color:rgba(255,171,92,.28);background:rgba(255,171,92,.05)}
+.pstep .cc .dirtag{display:inline-block;font-size:10.5px;padding:0 5px;border-radius:5px;margin-right:2px;
+  color:#7fe6ff;background:rgba(79,216,255,.14);border:1px solid rgba(79,216,255,.28)}
+.pstep .cc .dirtag.up{color:#7fe6ff}
+.pstep .cc.down{color:#f0b57a}
+.pstep .cc .dirtag:not(.up){color:#ffc38a;background:rgba(255,171,92,.14);border-color:rgba(255,171,92,.3)}
+body.light .parrow.down{color:#b05f00}
+body.light .pstep.pdown{border-color:rgba(176,95,0,.25);background:rgba(255,171,92,.09)}
+body.light .pstep .cc.down{color:#a35a08}
 .phead b.pn{color:#fff}
 body.light .phead b.pn{color:#16223a}
 .palt{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;margin-top:7px;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;scrollbar-width:thin}
@@ -1444,7 +1456,7 @@ body.light .recenter{background:rgba(255,255,255,.94);color:#0d5f86;box-shadow:0
 
 <footer>
   数据来源：AppMedia《数码宝贝物语 时空异客》图鉴（工具页 / 究极体 / 超究极体 / DLC）。英文 / 日文名称与简介参考 digimon.net 官方图鉴。本页为离线整理版，仅供游戏攻略参考，版权归各权利人所有。<br>
-  <span id="buildver" style="opacity:.75">v1.11.6 · 构建 2026-12-05 · 进化链补全至 1121 条（对齐两个开源数据集）</span><br><a href="https://github.com/Kazuko2012/digimon-time-stranger-codex" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">GitHub 仓库（源码 / 更新日志 / 问题反馈）</a>
+  <span id="buildver" style="opacity:.75">v1.11.7 · 构建 2026-12-05 · 路线逐跳标注「进化 / 退化」方向</span><br><a href="https://github.com/Kazuko2012/digimon-time-stranger-codex" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">GitHub 仓库（源码 / 更新日志 / 问题反馈）</a>
 </footer>
 
 <script>
@@ -2524,6 +2536,11 @@ function runPath(live){
   const undir=$('#undir').checked;
   let paths=allShortest(a,b,undir,60), fallback=false;
   if(!paths.length && !undir){ paths=allShortest(a,b,true,60); fallback=paths.length>0; }
+  /* v1.11.7：等长路线优先「退化最少」的一条排在最前，避免默认给出绕来绕去的路线 */
+  if(paths.length>1){
+    const dc=p=>{ let n=0; for(let i=1;i<p.length;i++) if(!(BY[p[i-1]].x||[]).includes(p[i])) n++; return n; };
+    paths=paths.map((p,i)=>({p,i,d:dc(p)})).sort((x,y)=>x.d-y.d||x.i-y.i).map(o=>o.p);
+  }
   LAST.a=a; LAST.b=b; LAST.live=live; LAST.fallback=fallback; LAST.paths=paths; LAST.idx=0;
   if(!paths.length){
     box.innerHTML=`<div style="color:#ff9ec0;font-size:13px">在${undir?'当前':'仅进化方向'}的连接下，两者之间没有可达路线。</div>`;
@@ -2547,15 +2564,26 @@ function drawPath(){
     alt='<div class="palt"><span class="pl">同长度路线 '+paths.length+' 条：</span>'+
       paths.map((_,i)=>`<button class="prt${i===idx?' on':''}" data-i="${i}">路线 ${i+1}</button>`).join('')+'</div>';
   }
-  box.innerHTML=`<div class="phead"><span style="font-size:12.5px;color:var(--sub)">${tag}共 <b class="pn">${path.length-1}</b> 步${live?' · 点「查询」可固定结果':''}${path.length-1>4?' · 下方可滚动查看全部':''}</span>${alt}</div>${fbTip}`+
+  /* v1.11.7 每一步标注真实方向：进化（当前→下一步在 x 里）/ 退化（下一步在 v 里，反向） */
+  const dirs=path.map((n,i)=>{
+    if(i===0) return 'start';
+    return (BY[path[i-1]].x||[]).includes(n) ? 'up' : 'down';
+  });
+  const downN=dirs.filter(x=>x==='down').length;
+  box.innerHTML=`<div class="phead"><span style="font-size:12.5px;color:var(--sub)">${tag}共 <b class="pn">${path.length-1}</b> 步${downN?`（含 <b class="pd">${downN}</b> 步退化）`:''}${live?' · 点「查询」可固定结果':''}${path.length-1>4?' · 下方可滚动查看全部':''}</span>${alt}</div>${fbTip}`+
     path.map((n,i)=>{
       const d=BY[n]; const sc=stageColor[d.s]||'#8fa4c9';
-      const condText = i===0 ? '起点' : (BY[path[i]].c.length?BY[path[i]].c.map(condFix).join('；'):'无特殊条件');
-      return `<div class="pstep" data-n="${n}"><span class="idx">${i+1}</span>
+      const dir=dirs[i];
+      /* 退化跳不显示目标节点的进化条件（那是「进化为它」的条件，不是「从它退出来」的条件） */
+      const condText = dir==='start' ? '起点'
+        : dir==='down' ? '逆向：由它进化而来，退回无需达成进化条件'
+        : (d.c&&d.c.length ? '条件：'+d.c.map(condFix).join('；') : '条件：无特殊条件');
+      const ccClass = dir==='down' ? 'cc down' : 'cc';
+      return `<div class="pstep${dir==='down'?' pdown':''}" data-n="${n}"><span class="idx">${i+1}</span>
         <img width="112" height="112" decoding="async" src="${iconPath(n)}" onerror="this.style.opacity=0">
         <div class="tx"><b>${nameOf(d)} <span style="font-weight:400;color:var(--sub);font-size:11.5px">No.${String(n).padStart(3,'0')} · ${d.s}</span></b>
-        <div class="cc">${i===0?'<span style="color:var(--cyan)">起点</span>':'条件：'+condText}</div></div>
-      </div>${i<path.length-1?'<div class="parrow">↓</div>':''}`;
+        <div class="${ccClass}">${dir==='start'?'<span style="color:var(--cyan)">起点</span>':(dir==='down'?'<span class="dirtag">▲ 退化</span> ':'<span class="dirtag up">▼ 进化</span> ')+condText}</div></div>
+      </div>${i<path.length-1?`<div class="parrow ${dirs[i+1]==='down'?'down':''}">${dirs[i+1]==='down'?'▲ 退化':'▼ 进化'}</div>`:''}`;
     }).join('');
   box.classList.toggle('compact', path.length-1>4);
   box.querySelectorAll('.pstep').forEach(el=>el.onclick=()=>openDrawer(+el.dataset.n));

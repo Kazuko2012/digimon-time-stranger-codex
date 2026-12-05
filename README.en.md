@@ -332,6 +332,16 @@ No. The repository holds guide data and the viewer code only.
 
 ## Changelog
 
+### v1.11.7 — 2026-12-05 · Route steps now labelled evolution / de-evolution
+
+User feedback: the 5-step route MetalGarurumon (364) → Dynasmon (355) "looks wrong".
+
+- The route itself is correct — it is the shortest 5 steps with "Allow de-evolution" enabled, and 2 of those steps go backwards: 364 MetalGarurumon → 261 MetalMamemon (the data has MetalMamemon → MetalGarurumon) and 403 MagnaKidmon → 234 OmegaShoutmon (the data has OmegaShoutmon → MagnaKidmon)
+- Every step now shows its real direction: ▼ Evolution (cyan) or ▲ De-evolution (orange); de-evolution steps get an amber-bordered card
+- De-evolution steps no longer show the target's evolution conditions (those apply when evolving into it, not when reverting); they read "Reverse: evolves into the previous form, no conditions to revert"
+- Header now states "N steps (M of them de-evolution)"; equal-length routes are sorted with the fewest de-evolution steps first
+- Works in both light and night themes
+
 ### v1.11.6 — 2026-12-05 · Evolution graph completed to 1121 links
 
 Cross-checked link by link against two public projects: `sny-tanaka/digimon-time-stranger-evolutions` (1088 links) and `betoacero1/Digimon-Story-Time-Stranger-Evolution-Viewer` (1056 links).
