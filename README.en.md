@@ -332,46 +332,28 @@ No. The repository holds guide data and the viewer code only.
 
 ## Changelog
 
-### v1.11.9 — 2026-12-05 · Numeric search results ordered by No.
+### v1.11.9 — 2026-12-05 · Evolution links corrected, route directions, No. ordering
 
-Reported: searching "32" put 320–329 before 032.
+Four iterations landed today (v1.11.6 → v1.11.9), merged into a single entry.
 
-- Cause: numeric search applied a "match position" re-rank, pushing prefix matches (320–329) ahead of substring matches (032/132/232/332/432); it also overrode the "No. ↓" descending order
-- Now numeric mode sorts purely by No. ascending/descending: "32" gives 032, 132, 232, 320…329, 332, 432
-- The drawer's previous/next buttons and Enter-to-open follow the same order
+**1. Evolution links: completed first, then corrected against game data**
 
-### v1.11.8 — 2026-12-05 · 6 wrong evolution links corrected against game data
+- First completed from two public projects: `sny-tanaka/digimon-time-stranger-evolutions` (1088 links) and `betoacero1/Digimon-Story-Time-Stranger-Evolution-Viewer` (1056 links) — filled gaps, fixed 10 one-sided links that existed only in devolution lists, added 2 reverse form-change links; links went 1109 → 1121, and the "equal-length routes" cap rose from 20 to 60
+- Then switched to the game's own unpacked tables (`Base/data/evolution.mbe/001_evolution_to.csv`, 1059 rows + 38 DLC rows), mapping internal ids to Field Guide numbers: all 1085 mappable in-game links exist here, and 6 of the 36 extra links were wrong and removed — Witchmon → Wisemon, Lopmon → Drimogemon, OmegaShoutmon → Hippogriffomon, UlforceVeedramon → Parallelmon, Callismon → Parallelmon, Parallelmon → Infermon (one-way in game)
+- The first two were mistakenly introduced by the completion pass above and are now rolled back
+- Final count: **1115 links**, all 475 Digimon still connected
 
-Cross-checked against the game's own unpacked tables (`Base/data/evolution.mbe/001_evolution_to.csv`, 1059 rows + 38 DLC rows), mapping internal ids to Field Guide numbers first: **all 1085 mappable game links exist here**; of the 36 extra links, 6 were wrong and have been removed.
+**2. Route steps labelled with direction**
 
-- Witchmon → Wisemon (in-game Wisemon only comes from Wizardmon / Sorcerimon / Revolmon)
-- Lopmon → Drimogemon
-- OmegaShoutmon → Hippogriffomon
-- UlforceVeedramon → Parallelmon
-- Callismon → Parallelmon
-- Parallelmon → Infermon (in-game it is one-way: Infermon / Dragomon → Parallelmon)
+- For shortest routes under "allow de-evolution" (e.g. MetalGarurumon 364 → Dynasmon 355) every hop used to be drawn as "↓", which read as nonsense
+- Each hop now shows its real direction: ▼ Evolution (cyan) / ▲ De-evolution (orange), with an amber-bordered card for de-evolution steps
+- De-evolution steps no longer show the target's evolution conditions, but "Reverse: evolves into the previous form, no conditions to revert"
+- Header states "N steps (M of them de-evolution)"; equal-length routes sorted with fewest de-evolution steps first
 
-Links 1121 → 1115; all 475 Digimon remain connected. The first two were mistakenly introduced by the v1.11.6 "completion" pass from two open-source projects and are now rolled back.
+**3. Numeric search ordered by No.**
 
-### v1.11.7 — 2026-12-05 · Route steps now labelled evolution / de-evolution
-
-User feedback: the 5-step route MetalGarurumon (364) → Dynasmon (355) "looks wrong".
-
-- The route itself is correct — it is the shortest 5 steps with "Allow de-evolution" enabled, and 2 of those steps go backwards: 364 MetalGarurumon → 261 MetalMamemon (the data has MetalMamemon → MetalGarurumon) and 403 MagnaKidmon → 234 OmegaShoutmon (the data has OmegaShoutmon → MagnaKidmon)
-- Every step now shows its real direction: ▼ Evolution (cyan) or ▲ De-evolution (orange); de-evolution steps get an amber-bordered card
-- De-evolution steps no longer show the target's evolution conditions (those apply when evolving into it, not when reverting); they read "Reverse: evolves into the previous form, no conditions to revert"
-- Header now states "N steps (M of them de-evolution)"; equal-length routes are sorted with the fewest de-evolution steps first
-- Works in both light and night themes
-
-### v1.11.6 — 2026-12-05 · Evolution graph completed to 1121 links
-
-Cross-checked link by link against two public projects: `sny-tanaka/digimon-time-stranger-evolutions` (1088 links) and `betoacero1/Digimon-Story-Time-Stranger-Evolution-Viewer` (1056 links).
-
-- Added the one link missing entirely: Omegashoutmon → Hippogriffomon (present in both references, absent here)
-- Fixed 10 one-directional links that existed only in de-evolution lists, e.g. Cerberumon → SaberLeomon, Dobermon → Rapidmon (Armor), MetalTyranomon → Megadramon, Mephistomon ↔ Ghoulmon; such gaps broke "evolve-only" route searches
-- Added 2 reverse form-change links (Bacchusmon DM → Bacchusmon, MagnaGarurumon (Detached) → MagnaGarurumon)
-- Total links 1109 → 1121; every relation from both references is now present here (100% coverage)
-- "Equal-length routes" cap raised from 20 to 60 (e.g. Puttomon → Rosemon has 33 shortest routes, previously truncated)
+- Numeric searches applied a "match position" re-rank, so searching "32" put 320–329 before 032 and overrode the "No. ↓" order
+- Numeric mode now sorts purely by No.: "32" gives 032, 132, 232, 320…329, 332, 432; drawer prev/next and Enter-to-open follow the same order
 
 ### v1.11.5 — 2026-12-04 · Night mode lineage: dimmed nodes stay readable
 
@@ -379,18 +361,13 @@ Cross-checked link by link against two public projects: `sny-tanaka/digimon-time
 - Non-chain nodes during hover tracing go from `.16` to `.36` — still background, but no longer invisible
 - Light theme keeps its previous values (`.22 / .16`)
 
-### v1.11.4 — 2026-11-30 · Counter icons unified as line SVGs
+### v1.11.4 — 2026-11-30 · Separate form-change counting; line-SVG counter icons
 
-- `← / → / ⇄` no longer rely on font glyphs (`⇄` renders as a heavy double arrow in many fonts and clashed with the thin `←` `→`), replaced with inline SVGs on the same 14×14 grid and 1.5 stroke
-- Cards and the detail page share one icon set, with matched baseline and spacing; colours inherit from the text in both light and night themes
-- Sizes and colour meaning unchanged: devolve pink, evolve green, form violet
-
-### v1.11.3 — 2026-11-30 · Separate counting for form changes (← devolve / → evolve / ⇄ form)
-
-- Card counters now use three directional marks: `←` pre-evolutions, `→` evolutions, `⇄` same-stage form changes — each counted separately, never mixed
-- Same-stage form changes are no longer counted as evolutions / de-evolutions: 18 form pairs across 31 cards, and `⇄` appears only when a form change exists (e.g. No.416 Imperialdramon DM goes from `↑1 ↓2` to `←1 →1 ⇄1`)
-- The detail page splits the same way: pre-evolutions `←N`, evolutions `→N`, form changes `⇄N`, consistent with the "Form change (same stage)" group below
-- Colours kept distinct (devolve pink / evolve green / form violet); hover hints added for zh / en / ja
+- Card counters split into three marks: `←` devolves from, `→` digivolves into, `⇄` same-tier form change, each counted separately
+- Same-tier form changes no longer count as evolution/de-evolution: 18 form pairs across 31 cards; `⇄` only appears when a form change exists, e.g. No.416 Imperialdramon DM went from `↑1 ↓2` to `←1 →1 ⇄1`
+- The drawer header splits the same way: `←N`, `→N`, `⇄N`, matching the "Form change (same tier)" group below
+- `← / → / ⇄` are no longer font glyphs (`⇄` rendered as a heavy double arrow in some fonts, clashing with the thin `←` `→`), but inline SVGs on one 14×14 grid with 1.5 stroke; shared by cards and drawer, colour inherited in light and night themes
+- Copy and tooltips localised in zh / EN / 日本語; size and colour semantics unchanged (pink devolve, green evolve, purple form)
 
 ### v1.11.2 — 2026-11-28 · Fix mobile detail drawer that could not scroll to the bottom
 
@@ -398,25 +375,15 @@ Cross-checked link by link against two public projects: `sny-tanaka/digimon-time
 - A safe-area inset (`env(safe-area-inset-bottom)`) is added below the narrow-screen drawer for mobile gesture bars
 - Scroll resets when switching tabs or opening another card now target the inner scroll container; a CSS syntax issue that invalidated the drawer rule was fixed
 
-### v1.11.1 — 2026-11-24 · Real thumbnails in the minimap; leaner, no-clip lineage bar
+### v1.11.1 — 2026-11-24 · Two-tab detail card; skill names from game text; minimap and lineage bar
 
-- The minimap (whole-tree overview) no longer paints flat colour blocks: each node shows that Digimon's real portrait thumbnail, evolution links are drawn, and the centre Digimon is marked with a cyan outline
-- Nodes are square (the icon is centre-cropped to fill, so nothing is stretched), sized between 10 and 28 px depending on zoom, and the whole tree is centred both horizontally and vertically
-- The viewport rectangle is intersected with the canvas before drawing, so its edges stay visible when zoomed in and never collapse into a stray line when fully zoomed out
-- The lineage toolbar drops the “previous centre / next centre / zoom out / zoom in” buttons and keeps only Multi-select · Expand all · Outline · Minimap · Fit; Alt+← / → and wheel zoom still work
-- The toolbar now wraps onto a second line instead of being clipped at the right edge, and the search box shrinks elastically to make room
-
-### v1.11.0 — 2026-11-24 · Two-tab detail card; skill names from the in-game text tables
-
-- The detail card now has two tabs instead of four: “Overview · Evolution” and “Stats · Resist · Skills”; on wide screens the two tabs split the row evenly instead of leaving empty space on the right
-- Skill names are extracted from the game's own text tables (`skill_name`, `battle_skill_list`, `digistatus` skill slots): Digimon are matched by identical Lv.1 stat tuples, then skills are paired by slot order and cross-checked. 2173 of 2238 skill entries (97.1%) show their official English names; the rest are mostly signature moves of black/blue and DLC variants and stay in Chinese for now
-- The resistance legend is generated from the data: “○ Resistant · △ Weak” by default, with “◎ Immune / ✕ Null” appended only when such values exist
-- Weak / resist values are split into “Species” and “Element” rows instead of being mixed; skill parameters are grouped into two lines and their prefixes localized (Power / Hits / Accuracy)
-- The evolution chain gets a separate “Form change (same tier)” group with a violet dashed style and a “not counted as a generation” note
-- Compact top bar on narrow screens (≤640px): tool buttons share the row with “Back”, the arrows sit closer to the counter, saving about 44px
-- Drawer resizing is now bounded: ≤900px locks to full width and disables the drag handle; on wide screens the width is clamped to 420–1200px and 30%–80% of the viewport; when the drawer is narrower than 720px the compact top bar kicks in to avoid the media-query mismatch
-- The personality card separates the personality name and its bonus into two blocks: side by side when there is room, wrapping as a whole when there isn't; tab count badges now have a light-mode palette (previously almost invisible in light mode)
-- Fixed the empty-list wording: only an empty “Pre-evolutions” list shows “None (initial form)”, while “Evolutions 0” shows “None”
+- Detail card merged from 4 tabs into 2: "Overview · Evolution" and "Stats · Resist · Skills"; on wide screens the two tabs fill the row evenly
+- Skill names now come from the game's own text tables (`skill_name` / `battle_skill_list` / `digistatus` slots): digimon matched by identical Lv.1 seven stats, then paired slot by slot with cross-checks; 2173 / 2238 skill entries (97.1%) show official English names in the EN UI
+- Resistance legend generated from data: default "○ resist · △ weak", adding "◎ immune / ✕ null" only when present; weaknesses and resistances split into race / attribute rows, skill parameters split per field and localised (Power / Hits / Accuracy)
+- Evolution chain gains a separate "Form change (same tier)" group, purple dashed, marked as not counting toward generations
+- The minimap now draws real portrait thumbnails with evolution lines and a cyan outline on the centred Digimon; nodes are square, 10–28px, viewport rect intersected with the canvas
+- Lineage toolbar drops four buttons (previous/next centre, zoom out/in), keeping "Multi · Expand all · Waterfall outline · Minimap · Fit"; buttons wrap when space runs out and are no longer clipped in narrow windows; Alt+← / → and wheel zoom still work
+- Compact top bar at ≤640px (tools share the "Back" row, ~44px saved); resizing clamps and media-query fix; personality card wraps as a block when narrow; tab badges get light-theme colours
 
 ### v1.10.9 — 2026-11-22 · Form changes share the same tier; expand-all hardened
 
