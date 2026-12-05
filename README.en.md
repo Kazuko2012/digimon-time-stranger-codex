@@ -332,6 +332,16 @@ No. The repository holds guide data and the viewer code only.
 
 ## Changelog
 
+### v1.11.6 — 2026-12-05 · Evolution graph completed to 1121 links
+
+Cross-checked link by link against two public projects: `sny-tanaka/digimon-time-stranger-evolutions` (1088 links) and `betoacero1/Digimon-Story-Time-Stranger-Evolution-Viewer` (1056 links).
+
+- Added the one link missing entirely: Omegashoutmon → Hippogriffomon (present in both references, absent here)
+- Fixed 10 one-directional links that existed only in de-evolution lists, e.g. Cerberumon → SaberLeomon, Dobermon → Rapidmon (Armor), MetalTyranomon → Megadramon, Mephistomon ↔ Ghoulmon; such gaps broke "evolve-only" route searches
+- Added 2 reverse form-change links (Bacchusmon DM → Bacchusmon, MagnaGarurumon (Detached) → MagnaGarurumon)
+- Total links 1109 → 1121; every relation from both references is now present here (100% coverage)
+- "Equal-length routes" cap raised from 20 to 60 (e.g. Puttomon → Rosemon has 33 shortest routes, previously truncated)
+
 ### v1.11.5 — 2026-12-04 · Night mode lineage: dimmed nodes stay readable
 
 - In night mode, nodes outside the filter hit / hover chain used `opacity .16 + full grayscale`, which made text nearly disappear on the dark canvas; changed to `opacity .5 + half grayscale`, so names, numbers, stages and portraits remain legible while still clearly receding
