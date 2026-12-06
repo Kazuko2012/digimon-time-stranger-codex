@@ -332,10 +332,14 @@ No. The repository holds guide data and the viewer code only.
 
 ## Changelog
 
-### v1.11.10 — 2026-12-06 · Lineage search readable in light theme · one-click clear
+### v1.11.11 — 2026-12-06 · Accessibility baseline · Light-theme search · one-click clear
 
 - In light theme the search box above the lineage list rendered white text on a white field: typing a query left the box looking empty while the counter dropped to 8/475
 - Added light-theme text and placeholder colours for that input, so the query is visible and the clear button toggles with it
+- Ran an Apple HIG accessibility baseline: minimum body text raised to 11px (32 places were 9.5–10.5px), light-theme placeholder and secondary text darkened past 4.7:1
+- Clear buttons unified at 28×28 (36×36 on touch), every interactive element got a 2px keyboard focus ring, and glass surfaces fall back to solid under Reduce Transparency
+- Added press feedback, dropped sticky hover on touch devices, and removed card motion under Reduce Motion
+- Colours consolidated into semantic tokens; inline grey values in JS that failed contrast on light backgrounds were fixed
 - Added a ✕ clear button to the route finder's start / end fields and to the lineage "search center" box (the top search and the list search already had one); clearing restores the full list and closes the suggestion panel
 
 ### v1.11.9 — 2026-12-05 · Evolution links corrected, route directions, No. ordering
