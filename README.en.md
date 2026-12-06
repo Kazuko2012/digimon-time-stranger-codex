@@ -334,8 +334,6 @@ No. The repository holds guide data and the viewer code only.
 
 ### v1.11.9 — 2026-12-05 · Evolution links corrected, route directions, No. ordering
 
-Four iterations landed today (v1.11.6 → v1.11.9), merged into a single entry.
-
 **1. Evolution links: completed first, then corrected against game data**
 
 - First completed against public references: filled gaps, fixed 10 one-sided links that existed only in devolution lists, added 2 reverse form-change links; links went 1109 → 1121, and the "equal-length routes" cap rose from 20 to 60
