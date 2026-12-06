@@ -338,7 +338,7 @@ Four iterations landed today (v1.11.6 → v1.11.9), merged into a single entry.
 
 **1. Evolution links: completed first, then corrected against game data**
 
-- First completed from two public projects: `sny-tanaka/digimon-time-stranger-evolutions` (1088 links) and `betoacero1/Digimon-Story-Time-Stranger-Evolution-Viewer` (1056 links) — filled gaps, fixed 10 one-sided links that existed only in devolution lists, added 2 reverse form-change links; links went 1109 → 1121, and the "equal-length routes" cap rose from 20 to 60
+- First completed against public references: filled gaps, fixed 10 one-sided links that existed only in devolution lists, added 2 reverse form-change links; links went 1109 → 1121, and the "equal-length routes" cap rose from 20 to 60
 - Then switched to the game's own unpacked tables (`Base/data/evolution.mbe/001_evolution_to.csv`, 1059 rows + 38 DLC rows), mapping internal ids to Field Guide numbers: all 1085 mappable in-game links exist here, and 6 of the 36 extra links were wrong and removed — Witchmon → Wisemon, Lopmon → Drimogemon, OmegaShoutmon → Hippogriffomon, UlforceVeedramon → Parallelmon, Callismon → Parallelmon, Parallelmon → Infermon (one-way in game)
 - The first two were mistakenly introduced by the completion pass above and are now rolled back
 - Final count: **1115 links**, all 475 Digimon still connected
