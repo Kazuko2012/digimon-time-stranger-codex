@@ -352,6 +352,7 @@ No. The repository holds guide data and the viewer code only.
 - **Added No.476 Terriermon Assistant** (テリアモン助手, Rookie · Beast · Vaccine): the playable added by the free update of 9 July 2026, obtained as a Mode Change of Terriermon — the site now covers **476 Digimon / 1,117 evolution relations**
 - The lineage view hangs it under Terriermon on a dashed "form" link (same stage, not counted as a generation); the drawer reports one form swap and the condition "switch form from Terriermon", and names in three languages, icon and sprite sheet were filled in
 - Icon currently reuses Terriermon's (No.027) until a field-guide screenshot of this form is available — the only public images are bright outdoor update shots that clash with the rest
+- All Digimon icons now render with rounded corners (cards, lineage nodes, sidebar list, drawer, route pickers/steps, sprite mode) — clipped in CSS only, **image files themselves are untouched**
 - Form entries now read "— (obtained by form switch)" instead of looking like an initial form, and forms without stat data get an explanatory note rather than a blank Stats tab
 - This is a data addition only: **the version number stays at v1.11.14**
 
