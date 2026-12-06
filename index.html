@@ -2900,15 +2900,11 @@ function buildLineage(center, keepView){
     if(un.length) descN[id]=un.length;
   });
 
-  /* 每个可见节点"上面还没显示"的进化源数量 */
+  /* 每个可见节点"上一级还没显示"的进化源数量（与点一次只展开一层一致） */
   const upN={};
   shown.forEach(id=>{
-    const ps=(BY[id].v||[]).filter(p=>BY[p]&&p!==id);
-    if(!ps.length) return;
-    if(!ps.some(p=>!shown.has(p))) return;
-    let n=0; const seen=new Set([id]), q3=ps.slice();
-    while(q3.length){ const x=q3.pop(); if(seen.has(x)) continue; seen.add(x); if(!shown.has(x)) n++; (BY[x].v||[]).forEach(y=>q3.push(y)); }
-    if(n>0) upN[id]=n;
+    const ps=(BY[id].v||[]).filter(p=>BY[p]&&p!==id&&!shown.has(p));
+    if(ps.length) upN[id]=ps.length;
   });
 
   const pos={};
