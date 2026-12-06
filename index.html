@@ -340,7 +340,12 @@ body.light .phead{background:rgba(255,255,255,.97);border-bottom-color:rgba(15,1
 
 /* ---------- 路线查询：下拉选择 + 实时预览 ---------- */
 .pcombo{flex:1 1 170px;min-width:150px;position:relative}
-.pcombo input{width:100%;padding-right:38px}
+.pcombo input{width:100%;padding-right:72px}
+.pclear{position:absolute;right:38px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:7px;border:0;background:rgba(120,150,200,.18);color:#9fb4d8;cursor:pointer;font-size:12px;line-height:1;display:none;align-items:center;justify-content:center;font-family:inherit}
+.pclear.on{display:inline-flex}
+.pclear:hover{background:rgba(120,150,200,.32);color:#cfe0ff}
+body.light .pclear{color:#5a6f8f}
+body.light .pclear:hover{color:#16223a;background:rgba(120,150,200,.3)}
 .pcbtn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:8px;
   border:1px solid var(--line);background:rgba(255,255,255,.06);color:#a9c2e6;font-size:12px;cursor:pointer;
   font-family:inherit;display:flex;align-items:center;justify-content:center;z-index:2;transition:.15s}
@@ -464,7 +469,7 @@ body.lvonly .gwrap{position:fixed;left:12px;right:12px;top:calc(var(--tbh,120px)
 .lbar{position:absolute;left:0;right:0;top:0;min-height:52px;display:flex;align-items:center;gap:8px 10px;padding:6px 14px;
   border-bottom:1px solid var(--line);background:rgba(10,16,32,.82);backdrop-filter:blur(8px);z-index:26;flex-wrap:wrap;overflow:visible}
 .lsearchwrap{position:relative;flex:1 1 240px;max-width:320px;min-width:180px}
-.lsearchwrap input{width:100%;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.06);
+.lsearchwrap input{width:100%;padding:8px 34px 8px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.06);
   color:#fff;font-size:12.5px;font-family:inherit;outline:none}
 .lsearchwrap input:focus{border-color:var(--cyan)}
 #lfit{flex:0 0 auto;white-space:nowrap}
@@ -1374,7 +1379,7 @@ body.light .recenter{background:rgba(255,255,255,.94);color:#0d5f86;box-shadow:0
     <button class="recenter" id="recenter" type="button" title="把谱系中心移到画布中间" hidden>◎ 回到中心</button>
     <div class="lbar">
       <div class="lsearchwrap">
-        <input id="lsearch" aria-label="搜索谱系中心" placeholder="搜索数码兽作为谱系中心：亚古兽 / アグモン / 21">
+        <input id="lsearch" aria-label="搜索谱系中心" placeholder="搜索数码兽作为谱系中心：亚古兽 / アグモン / 21"><button class="qclear" id="lsearchClear" type="button" aria-label="清空谱系搜索" title="清空谱系搜索">✕</button>
         <div class="lsug" id="lsug"></div>
       </div>
       <div class="lstats" id="lstats"></div>
@@ -1437,13 +1442,13 @@ body.light .recenter{background:rgba(255,255,255,.94);color:#0d5f86;box-shadow:0
     <p class="tip">选择或输入起点 / 终点，点「查询」查看最短路线与每步条件；下拉支持中文名、日文名、编号（021 / No.21 / 21），可用 ↑↓ 选择。下拉留空即列出全部 475 只（可一路滚到 No.475），并可按阶段 / 属性 / 条件筛选。</p>
     <div class="pform">
       <div class="pcombo" id="comboFrom">
-        <input id="from" autocomplete="off" placeholder="起点：点开下拉选择，或输入 黑球兽 / 006">
+        <input id="from" autocomplete="off" placeholder="起点：点开下拉选择，或输入 黑球兽 / 006"><button class="pclear" id="fromClear" type="button" aria-label="清空起点" title="清空起点">✕</button>
         <button class="pcbtn" id="btnFrom" type="button" title="展开 / 收起候选列表">▾</button>
         <div class="pmenu" id="menuFrom"></div>
       </div>
       <button class="pswap" id="pswap" title="交换起点与终点">⇄</button>
       <div class="pcombo" id="comboTo">
-        <input id="to" autocomplete="off" placeholder="终点：点开下拉选择，或输入 奥米加兽 / 200">
+        <input id="to" autocomplete="off" placeholder="终点：点开下拉选择，或输入 奥米加兽 / 200"><button class="pclear" id="toClear" type="button" aria-label="清空终点" title="清空终点">✕</button>
         <button class="pcbtn" id="btnTo" type="button" title="展开 / 收起候选列表">▾</button>
         <div class="pmenu" id="menuTo"></div>
       </div>
@@ -1458,7 +1463,7 @@ body.light .recenter{background:rgba(255,255,255,.94);color:#0d5f86;box-shadow:0
 
 <footer>
   数据来源：AppMedia《数码宝贝物语 时空异客》图鉴（工具页 / 究极体 / 超究极体 / DLC）。英文 / 日文名称与简介参考 digimon.net 官方图鉴。本页为离线整理版，仅供游戏攻略参考，版权归各权利人所有。<br>
-  <span id="buildver" style="opacity:.75">v1.11.10 · 构建 2026-12-06 · 谱系左侧搜索框浅色主题可读</span><br><a href="https://github.com/Kazuko2012/digimon-time-stranger-codex" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">GitHub 仓库（源码 / 更新日志 / 问题反馈）</a>
+  <span id="buildver" style="opacity:.75">v1.11.10 · 构建 2026-12-06 · 谱系搜索浅色可读、输入框一键清空</span><br><a href="https://github.com/Kazuko2012/digimon-time-stranger-codex" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">GitHub 仓库（源码 / 更新日志 / 问题反馈）</a>
 </footer>
 
 <script>
@@ -2621,6 +2626,26 @@ $('#pgo').onclick=()=>runPath(false);
 $('#pswap').onclick=swapEnds;
 $('#undir').onchange=()=>{ if(LAST.paths.length){ runPath(false); } else livePreview(); };
 comboInit('from'); comboInit('to'); renderPick();
+/* v1.11.10+：起点 / 终点输入框的 ✕ 一键清空；下拉开着就刷新成全量，关着就保持关闭 */
+function bindComboClear(side){
+  const cap=side==='from'?'From':'To';
+  const b=document.getElementById(cap.toLowerCase()+'Clear');
+  const inp=document.querySelector('#combo'+cap+' input');
+  const menu=document.querySelector('#menu'+cap), caret=document.querySelector('#btn'+cap);
+  if(!b||!inp) return;
+  const sync=()=>b.classList.toggle('on',!!inp.value);
+  inp.addEventListener('input',sync); sync();
+  b.addEventListener('mousedown',e=>e.preventDefault());
+  b.addEventListener('click',e=>{
+    e.preventDefault(); e.stopPropagation();
+    if(!inp.value) return;
+    const wasOpen=!!(menu&&menu.classList.contains('on'));
+    inp.value=''; inp.dispatchEvent(new Event('input')); sync();
+    if(!wasOpen){ if(menu) menu.classList.remove('on'); if(caret) caret.classList.remove('open'); }
+    inp.focus();
+  });
+}
+bindComboClear('from'); bindComboClear('to');
 let pmStartInside=false;
 $('#pmodal').addEventListener('pointerdown',e=>{ pmStartInside = (e.target.id!=='pmodal'); });
 $('#pmodal').onclick=e=>{
@@ -3644,6 +3669,7 @@ function suggest(){
 }
 lsearch.addEventListener('input',suggest);
 lsearch.addEventListener('focus',suggest);
+bindClear('lsearchClear','lsearch');
 document.addEventListener('click',e=>{ if(!e.target.closest('.lsearchwrap')) lsug.style.display='none'; });
 
 $('#lfit').onclick=()=>fitLineage('fit');
