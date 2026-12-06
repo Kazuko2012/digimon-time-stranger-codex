@@ -1538,7 +1538,7 @@ body.light .badge{filter:none}
 
 <footer>
   数据来源：AppMedia《数码宝贝物语 时空异客》图鉴（工具页 / 究极体 / 超究极体 / DLC）。英文 / 日文名称与简介参考 digimon.net 官方图鉴。本页为离线整理版，仅供游戏攻略参考，版权归各权利人所有。<br>
-  <span id="buildver" style="opacity:.75">v1.11.12 · 构建 2026-12-06 · 系统字体、等宽数字、材质与动效统一</span><br><a href="https://github.com/Kazuko2012/digimon-time-stranger-codex" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">GitHub 仓库（源码 / 更新日志 / 问题反馈）</a>
+  <span id="buildver" style="opacity:.75">v1.11.13 · 构建 2026-12-06 · 谱系悬停高亮整条链路</span><br><a href="https://github.com/Kazuko2012/digimon-time-stranger-codex" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">GitHub 仓库（源码 / 更新日志 / 问题反馈）</a>
 </footer>
 
 <script>
@@ -3059,12 +3059,12 @@ function buildLineage(center, keepView){
       if(isFormPair(id,to)){
         /* 形态切换：竖直虚线 + 「形态」标签 */
         const fx=(a.x+CW/2), fy1=Math.min(a.y,b.y)+CH, fy2=Math.max(a.y,b.y);
-        paths+=`<path data-a="${id}" data-b="${to}" data-w="1.5" data-form="1"${dm?' data-dim="1"':''} d="M${fx},${fy1} L${fx},${fy2}" fill="none"
+        paths+=`<path data-a="${id}" data-b="${to}" data-w="1.5" data-form="1" data-c="${edgeStroke(false)}"${dm?' data-dim="1"':''} d="M${fx},${fy1} L${fx},${fy2}" fill="none"
           stroke="${edgeStroke(hot)}" stroke-width="1.5" stroke-dasharray="5 5"${dm?' stroke-opacity=".16"':''}/>`;
         paths+=`<text data-a="${id}" data-b="${to}" data-form="1" x="${fx+7}" y="${(fy1+fy2)/2+4}" font-size="10" fill="#8fa4c9"${dm?' fill-opacity=".3"':''}>形态</text>`;
         return;
       }
-      paths+=`<path data-a="${id}" data-b="${to}" data-w="${hot?2:1.5}"${dm?' data-dim="1"':''} d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none"
+      paths+=`<path data-a="${id}" data-b="${to}" data-w="${hot?2:1.5}" data-c="${edgeStroke(hot)}"${dm?' data-dim="1"':''} d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none"
         stroke="${edgeStroke(hot)}" stroke-width="${hot?2:1.5}"${dm?' stroke-opacity=".16"':''}/>`;
     });
   });
@@ -3099,11 +3099,14 @@ function buildLineage(center, keepView){
       el.classList.toggle('hl',on);
       el.classList.toggle('dimh',!!chain && !on);
     });
+    const accent=document.body.classList.contains('light')?'#0f83b8':'#4fd8ff';
     ledges.querySelectorAll('path').forEach(pa=>{
       const a=+pa.getAttribute('data-a'), b=+pa.getAttribute('data-b');
       const on=!!chain && chain.has(a) && chain.has(b);
-      pa.setAttribute('stroke-opacity', chain ? (on?'1':'0.08') : (pa.getAttribute('data-dim')==='1'?'0.16':'1'));
-      pa.setAttribute('stroke-width', on?'2.4':(pa.getAttribute('data-w')||'1.5'));
+      const base=pa.getAttribute('data-c')||pa.getAttribute('stroke');
+      pa.setAttribute('stroke', on?accent:base);
+      pa.setAttribute('stroke-opacity', chain ? (on?'1':'0.07') : (pa.getAttribute('data-dim')==='1'?'0.16':'1'));
+      pa.setAttribute('stroke-width', on?'3':(pa.getAttribute('data-w')||'1.5'));
     });
   }
 
