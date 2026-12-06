@@ -332,7 +332,7 @@ No. The repository holds guide data and the viewer code only.
 
 ## Changelog
 
-### v1.11.13 — 2026-12-06 · Lineage chain highlight · Visual baseline · Accessibility · one-click clear
+### v1.11.14 — 2026-12-06 · Parallel chains highlighted together · Visual baseline · Accessibility · one-click clear
 
 - In light theme the search box above the lineage list rendered white text on a white field: typing a query left the box looking empty while the counter dropped to 8/475
 - Added light-theme text and placeholder colours for that input, so the query is visible and the clear button toggles with it
@@ -346,6 +346,7 @@ No. The repository holds guide data and the viewer code only.
 - Selection states drop the purple gradient for a single accent; light-theme badges mix toward navy instead of a brightness filter
 - Card images fade in; the sticky toolbar only shows its divider and shadow once content scrolls under it; lineage sublabels hide below 60% zoom
 - Hovering any lineage node now traces the whole evolution chain back to the centre — intermediate nodes and edges in the accent colour, everything else dimmed
+- When a Digimon can reach the centre by several routes of equal length (e.g. No.045 via No.119 or No.172), every parallel chain lights up instead of only one
 - Added a ✕ clear button to the route finder's start / end fields and to the lineage "search center" box (the top search and the list search already had one); clearing restores the full list and closes the suggestion panel
 
 ### v1.11.9 — 2026-12-05 · Evolution links corrected, route directions, No. ordering
