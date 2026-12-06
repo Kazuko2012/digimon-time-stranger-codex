@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | **English** | [日本語](README.ja.md)
 
-An **offline field guide plus interactive evolution graph** for *Digimon Story: Time Stranger*: base stats, Lv.1 / Lv.99 values, species and elemental resistances, skills and in-game profile text for all 475 Digimon, plus a full evolution network of 1,115 relations. The whole site is **a single `index.html`** — no build step, no dependencies, works offline.
+An **offline field guide plus interactive evolution graph** for *Digimon Story: Time Stranger*: base stats, Lv.1 / Lv.99 values, species and elemental resistances, skills and in-game profile text for all 476 Digimon, plus a full evolution network of 1,117 relations. The whole site is **a single `index.html`** — no build step, no dependencies, works offline.
 
 | Entry | Link |
 |---|---|
@@ -40,7 +40,7 @@ An **offline field guide plus interactive evolution graph** for *Digimon Story: 
 
 In-game questions like "how do I evolve into this one", "what do I have to pass through to reach that", or "what else can this one become" are scattered across guide sites, wikis and forums — slow to search, buried under ads and tables. This project compresses all of it into one searchable, filterable, visualisable page:
 
-- **475 Digimon × 1,115 evolution relations** built in; any two of them can be resolved into a shortest evolution chain plus alternative routes of the same length;
+- **476 Digimon × 1,117 evolution relations** built in; any two of them can be resolved into a shortest evolution chain plus alternative routes of the same length;
 - **9 growth stages** (Baby I/II, Rookie, Champion, Ultimate, Mega, Ultra, Armor, Hybrid) colour-coded everywhere, so cards and the lineage graph are readable at a glance;
 - The detail drawer carries **Lv.1 / Lv.99 stats, Lv.99 stats per personality (★ marks the species' starting personality), species resistances, elemental resistance table, skill list and the original profile text**;
 - Full **Chinese / English / Japanese** localisation, with official names and profiles; the detail drawer can also switch language on its own;
@@ -48,11 +48,11 @@ In-game questions like "how do I evolve into this one", "what do I have to pass 
 
 ## Screenshots
 
-**Card view**: the full 475 list, each card edged with its stage colour plus stage / attribute badges; search, view switch, "standard / no image" density and a card-size stepper on top; filters are collapsed by default and expand into stage / attribute / condition groups.
+**Card view**: the full 476 list, each card edged with its stage colour plus stage / attribute badges; search, view switch, "standard / no image" density and a card-size stepper on top; filters are collapsed by default and expand into stage / attribute / condition groups.
 
 ![Card view](docs/screenshot-deck.webp)
 
-**Lineage view**: centred on any Digimon, with the ring and glow coloured by stage; `↑N` on the left fetches ancestors, `+N` on the right expands descendants, links are evolution relations (no arrows); the 475-entry sidebar switches centre, and the minimap keeps you oriented.
+**Lineage view**: centred on any Digimon, with the ring and glow coloured by stage; `↑N` on the left fetches ancestors, `+N` on the right expands descendants, links are evolution relations (no arrows); the 476-entry sidebar switches centre, and the minimap keeps you oriented.
 
 ![Lineage view](docs/screenshot-lineage.webp)
 
@@ -105,7 +105,7 @@ The most common use: you just met a Digimon you had never seen and want to work 
 You want a particular Mega but don't know which intermediates are involved.
 
 1. Click **Evolution route** on the toolbar (or open `?from=001&to=200` directly).
-2. Start and target accept names or numbers (`021`, `No.21`, `21` all work), or open the `▾` list and pick with `↑↓` / `Enter`. Leaving the list empty shows all 475, filterable by stage / attribute / condition.
+2. Start and target accept names or numbers (`021`, `No.21`, `21` all work), or open the `▾` list and pick with `↑↓` / `Enter`. Leaving the list empty shows all 476, filterable by stage / attribute / condition.
 3. Tick **Allow devolution** if a devolution step is needed.
 4. Press **Search** → you get the **shortest evolution chain** (step by step) and **alternatives of the same length**; click any route to highlight and centre it on the canvas, with the conditions for each step.
 
@@ -120,7 +120,7 @@ You want a particular Mega but don't know which intermediates are involved.
 1. Click **Show filters** to expand stage / attribute / condition groups; they stack. **✕ Clear all filters** resets everything.
 2. Sort by number / name / stage, and flip ascending / descending with `↑ / ↓` (changing the sort key returns to ascending).
 3. To compact the list: set image mode to **No image**, or drop the card size to `XS`.
-4. A persistent "showing N / 475" counter tells you whether filters and search are active; the filter summary strip above the list lets you remove items one by one.
+4. A persistent "showing N / 476" counter tells you whether filters and search are active; the filter summary strip above the list lets you remove items one by one.
 
 ### 5. Stat and personality planning
 
@@ -134,7 +134,7 @@ The lower half of the drawer:
 ### 6. Languages and Japanese names
 
 - The toolbar `中文 / EN / 日本語` switches the **whole site**: names, stages, attributes, types, personalities, conditions, skill values, resistances and UI copy are all localised, and the choice is remembered (or use `?lang=ja`).
-- For Japanese play the more useful feature is the **per-card language** in the drawer header: it switches only the card in front of you, while `‹ 返回`, `上一只 / 下一只`, `第 N / 475 只` and `半屏 / 全屏` always follow the main interface language.
+- For Japanese play the more useful feature is the **per-card language** in the drawer header: it switches only the card in front of you, while `‹ 返回`, `上一只 / 下一只`, `第 N / 476 只` and `半屏 / 全屏` always follow the main interface language.
 - Hover cards and the evolves-from / evolves-into entries follow the card language too; closing the drawer returns to the main language.
 
 ### 7. The family tree as a whole
@@ -145,14 +145,14 @@ The lower half of the drawer:
 - The **waterfall outline** lists the entire tree generation by generation (including collapsed branches); clicking an entry expands the path and centres it;
 - The **minimap** (bottom right) marks the centre in white and the viewport in cyan; click or drag to pan;
 - **Multi-select** compares several routes side by side; **Fit to window** (or `F`) resets the view, the wheel zooms around the cursor, double-clicking empty space fits;
-- The 475-entry sidebar collapses and re-expands; the in-lineage filter overlay shares the card view's filters and restores on returning to cards.
+- The 476-entry sidebar collapses and re-expands; the in-lineage filter overlay shares the card view's filters and restores on returning to cards.
 
 ### 8. On a phone, while playing
 
 - Tap any card → the detail takes the whole screen; `‹ 返回` at the top left goes back to the list;
-- `‹ ›` in the header steps through neighbouring numbers with "第 N / 475 只" in between; the language group sits on a second row, left-aligned, clear of the copy / close buttons;
+- `‹ ›` in the header steps through neighbouring numbers with "第 N / 476 只" in between; the language group sits on a second row, left-aligned, clear of the copy / close buttons;
 - On phones (≤900px) the header **scrolls with the content instead of sticking**, so it can never sit across the middle of the page covering "Evolution conditions";
-- In the lineage view the sidebar collapses to a "› 展开列表" button at the bottom left, opening a full-screen 475 list; one finger pans, two fingers zoom;
+- In the lineage view the sidebar collapses to a "› 展开列表" button at the bottom left, opening a full-screen 476 list; one finger pans, two fingers zoom;
 - At iPad half-drawer widths the same narrow two-row header layout applies, with no overlap.
 
 ### 9. Sharing
@@ -174,27 +174,27 @@ cp dist/digimon-time-stranger-codex-single.html dist/digimon-guide-v1.x.y.html
 
 ### 11. Maintaining the data / building on it
 
-- Entries: `data/digimon-475.csv` (number, Chinese name, Japanese name, generation, attribute, type, personality, factor, traits, riding, evolution conditions, evolves from, evolves into, Lv.1 and Lv.99 stats with totals, species / elemental resistances, weaknesses and resistances, signature and extra skills, profile text);
+- Entries: `data/digimon-476.csv` (number, Chinese name, Japanese name, generation, attribute, type, personality, factor, traits, riding, evolution conditions, evolves from, evolves into, Lv.1 and Lv.99 stats with totals, species / elemental resistances, weaknesses and resistances, signature and extra skills, profile text);
 - Stat detail: `data/digimon-lv99.csv` (Lv.99 values per personality);
-- Icons: `assets/icons/001.webp … 475.webp` (112×112); sprite sheets `assets/sprites/sprite-56 / 112 / 160.webp`;
-- Run `scripts/build_single.py` after editing — it prints `icons: 475` and warns about missing icons;
+- Icons: `assets/icons/001.webp … 476.webp` (112×112); sprite sheets `assets/sprites/sprite-56 / 112 / 160.webp`;
+- Run `scripts/build_single.py` after editing — it prints `icons: 476` and warns about missing icons;
 - Push to `main` and GitHub Actions publishes to Pages (`Settings → Pages → Source` = **GitHub Actions**).
 
 ## Feature overview
 
 **Card view**
 
-- Full 475 list with number, Chinese name, Japanese name, stage, attribute and conditions; stage-coloured edge and stage / attribute badges
+- Full 476 list with number, Chinese name, Japanese name, stage, attribute and conditions; stage-coloured edge and stage / attribute badges
 - Search by Chinese name / Japanese name / number (substring match, zero padded), one-click clear
 - Three stacked filter groups: stage (9 values) / attribute / conditions (none, level-gated, DLC); collapsed by default and expanded as an overlay so cards never jump
 - Sorting: number / name / stage, ascending or descending; removable filter summary
 - Image mode (standard / no image), loading mode (per-image vs sprite-sheet slice), five card sizes `XS S M L XL`
-- Persistent "showing N / 475" counter
+- Persistent "showing N / 476" counter
 - Click a card to open the drawer (`Enter` / `Space` also open a focused card)
 
 **Detail drawer**
 
-- Header: previous / "第 N / 475 只" / next, per-card language, copy share link, close
+- Header: previous / "第 N / 476 只" / next, per-card language, copy share link, close
 - Basics: number, names, stage, attribute, type, personality, counts of previous and next forms
 - Evolution conditions (hovering a list entry shows the target's conditions), evolves-from / evolves-into lists
 - Lv.1 / Lv.99 stats and growth; Lv.99 values per personality (★ starting personality)
@@ -210,7 +210,7 @@ cp dist/digimon-time-stranger-codex-single.html dist/digimon-guide-v1.x.y.html
 - Hover highlights the centre chain and dims unrelated branches
 - Evolution route query: shortest chain plus same-length alternatives, with "Allow devolution"
 - Waterfall outline (generation by generation, collapsed branches included), minimap, multi-select comparison
-- 475-entry sidebar (searchable, collapsible); in-lineage filter overlay
+- 476-entry sidebar (searchable, collapsible); in-lineage filter overlay
 
 **Common**
 
@@ -228,7 +228,7 @@ cp dist/digimon-time-stranger-codex-single.html dist/digimon-guide-v1.x.y.html
 | Toolbar row 2 (filters open) | Stage / attribute / condition chips, `✕ Clear all filters` |
 | Above the list | Filter summary strip (remove items individually) |
 | Drawer, top right | Copy share link, close; `Half / Full` to their left |
-| Drawer header | `‹ 上一只`, `第 N / 475 只`, `下一只 ›`, `中文 / EN / 日本語` |
+| Drawer header | `‹ 上一只`, `第 N / 476 只`, `下一只 ›`, `中文 / EN / 日本語` |
 | Lineage, top left | Search, centre history `‹ ›`, zoom `− / ＋`, fit, multi-select, expand all |
 | Lineage, bottom | Evolution route panel (from the sidebar's right edge, listing routes to click), sidebar drawer (mobile) |
 | Lineage, bottom right | Minimap |
@@ -271,10 +271,10 @@ cp dist/digimon-time-stranger-codex-single.html dist/digimon-guide-v1.x.y.html
 .
 ├── index.html                # the page itself — the only file you need to run it
 ├── assets
-│   ├── icons/                # 475 icons, 001.webp … 475.webp, 112×112
+│   ├── icons/                # 476 icons, 001.webp … 476.webp, 112×112
 │   └── sprites/              # sprite sheets: sprite-56 / 112 / 160.webp
 ├── data
-│   ├── digimon-475.csv       # entries (names/stage/attribute/conditions/stats/resistances/skills/profile)
+│   ├── digimon-476.csv       # entries (names/stage/attribute/conditions/stats/resistances/skills/profile)
 │   └── digimon-lv99.csv      # Lv.99 values per personality
 ├── scripts
 │   └── build_single.py       # builds the self-contained offline single file (icons as base64)
@@ -325,7 +325,7 @@ Desktop keeps it sticky so previous/next is always reachable; on phones it scrol
 Theme, view and similar state survive refresh and back navigation, but **closing the page and reopening returns to defaults**, so an old filter or centre is never silently restored. Deliberately copied share links are unaffected.
 
 **Can it run offline?**
-Yes. The single-file build inlines all 475 icons as base64 and works with the network off.
+Yes. The single-file build inlines all 476 icons as base64 and works with the network off.
 
 **Does it include game files?**
 No. The repository holds guide data and the viewer code only.
@@ -348,6 +348,11 @@ No. The repository holds guide data and the viewer code only.
 - Hovering any lineage node now traces the whole evolution chain back to the centre — intermediate nodes and edges in the accent colour, everything else dimmed
 - When a Digimon can reach the centre by several routes of equal length (e.g. No.045 via No.119 or No.172), every parallel chain lights up instead of only one
 - Added a ✕ clear button to the route finder's start / end fields and to the lineage "search center" box (the top search and the list search already had one); clearing restores the full list and closes the suggestion panel
+
+- **Added No.476 Terriermon Assistant** (テリアモン助手, Rookie · Beast · Vaccine): the playable added by the free update of 9 July 2026, obtained as a Mode Change of Terriermon — the site now covers **476 Digimon / 1,117 evolution relations**
+- The lineage view hangs it under Terriermon on a dashed "form" link (same stage, not counted as a generation); the drawer reports one form swap and the condition "switch form from Terriermon", and names in three languages, icon and sprite sheet were filled in
+- Form entries now read "— (obtained by form switch)" instead of looking like an initial form, and forms without stat data get an explanatory note rather than a blank Stats tab
+- This is a data addition only: **the version number stays at v1.11.14**
 
 ### v1.11.9 — 2026-12-05 · Evolution links corrected, route directions, No. ordering
 
