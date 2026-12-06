@@ -332,6 +332,11 @@ No. The repository holds guide data and the viewer code only.
 
 ## Changelog
 
+### v1.11.10 — 2026-12-06 · Lineage list search readable in light theme
+
+- In light theme the search box above the lineage list rendered white text on a white field: typing a query left the box looking empty while the counter dropped to 8/475
+- Added light-theme text and placeholder colours for that input, so the query is visible and the clear button toggles with it
+
 ### v1.11.9 — 2026-12-05 · Evolution links corrected, route directions, No. ordering
 
 **1. Evolution links: completed first, then corrected against game data**
