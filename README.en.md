@@ -59,6 +59,13 @@ Push to `main` and GitHub Actions publishes to Pages (set Source to **GitHub Act
 
 ## Changelog
 
+### 2026-12-07
+
+- Fixed the drawer header collapsing on itself when the panel is dragged narrow: the language group covered the tab bar and the prev/next buttons were pushed out of view
+- Header and tab bar now share a single sticky block, so scrolling or resizing keeps one layer instead of two competing ones; the compact layout now kicks in below 750px instead of 720px
+- Version unchanged (still v1.11.14)
+
+
 ### 2026-12-06
 
 - Added **No.476 Terriermon Assistant** (テリアモン助手), the playable from the free update of 9 July 2026, obtained as a Mode Change of Terriermon — now 476 Digimon / 1,117 relations

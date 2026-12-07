@@ -1372,6 +1372,12 @@ body.light .badge{filter:none}
 @media (prefers-reduced-motion: reduce){
   .pic img{transition:none;opacity:1}
 }
+
+/* —— 详情抽屉吸顶块：顶栏与分页条共用一层，滚动或拖窄都不再互相覆盖 —— */
+.dstick{position:sticky;top:0;z-index:7;padding:0;margin:0 0 8px;background:var(--bg2)}
+body.light .dstick{background:rgba(255,255,255,.97);backdrop-filter:blur(var(--blur-2))}
+.dstick .dnav{position:static!important;background:transparent!important;backdrop-filter:none!important;border-bottom:0!important;margin:0 0 8px!important}
+.dstick .dtabbar{position:static!important;background:transparent!important;backdrop-filter:none!important;padding:0!important;margin:0!important}
 /* —— 图标圆角：只在显示层裁切，不动源图片文件 —— */
 img[width="112"]{border-radius:22%}
 .spic{border-radius:22%}
@@ -2116,7 +2122,7 @@ function placeDrawerTools(){
   if(hf) hf.classList.toggle('on', dview==='half');
   if(fu) fu.classList.toggle('on', dview==='full');
   /* 宽视口下把抽屉拖窄到 640px 以内时，切紧凑顶栏，防止导航/语言组挤变形 */
-  try{ document.body.classList.toggle('dxn', iw>900 && w<720); }catch(e){}
+  try{ document.body.classList.toggle('dxn', iw>900 && w<780); }catch(e){}
 }
 /* 详情卡宽度安全区间：窄屏固定满宽（禁止拖窄），宽屏限制在 420px ~ min(1200, 80%视口)，避免拖出 UI 变形 */
 function drawerLimits(iw){
@@ -2306,9 +2312,16 @@ function openDrawer(n, keepDL){
     nav.innerHTML='<div class="dnrow"><button id="dprev" type="button"'+(oi<=0?' disabled':'')+'><span class="ar">‹</span><span class="tx">'+tPrev+'</span></button>'
       +'<span class="dnavpos">'+tPos+'</span>'
       +'<button id="dnext" type="button"'+(oi<0||oi>=order.length-1?' disabled':'')+'><span class="tx">'+tNext+'</span><span class="ar">›</span></button></div>'+dlgHtml;
-    $('#dbody').prepend(nav);
+    const dbx=$('#dbody');
+    dbx.prepend(nav);
     const barS=$('#dtabbar');
-    if(barS){ const st=getComputedStyle(nav).position; barS.style.top=(st==='sticky'? (nav.offsetHeight||0) : 0)+'px'; }
+    if(barS){
+      /* 顶栏与分页条放进同一个吸顶块：两者不再各自 sticky，避免滚动/变窄时互相压住 */
+      const stick=document.createElement('div'); stick.className='dstick';
+      dbx.insertBefore(stick, nav);
+      stick.appendChild(nav); stick.appendChild(barS);
+      barS.style.top='';
+    }
     const step=k=>{const t=order[oi+k]; if(t) openDrawer(t.n);};
     $('#dprev').onclick=()=>step(-1); $('#dnext').onclick=()=>step(1);
     const dlg=document.getElementById('dlang');
