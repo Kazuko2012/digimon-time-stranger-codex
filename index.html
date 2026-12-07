@@ -3074,11 +3074,12 @@ function buildLineage(center, keepView){
       const x1=a.x+CW, y1=a.y+CH/2, x2=b.x, y2=b.y+CH/2, mx=(x1+x2)/2;
       const hot=(id===center||to===center) && !dm;
       if(isFormPair(id,to)){
-        /* 形态切换：竖直虚线 + 「形态」标签 */
-        const fx=(a.x+CW/2), fy1=Math.min(a.y,b.y)+CH, fy2=Math.max(a.y,b.y);
-        paths+=`<path data-a="${id}" data-b="${to}" data-w="1.5" data-form="1" data-c="${edgeStroke(false)}"${dm?' data-dim="1"':''} d="M${fx},${fy1} L${fx},${fy2}" fill="none"
+        /* 形态切换：走同列右侧的竖直通道（虚线 + 「形态」标签），避免被中间的卡片遮住 */
+        const up = (a.y<=b.y)?a:b, dn = (a.y<=b.y)?b:a;
+        const sx=up.x, sy=up.y+CH/2, ex=dn.x, ey=dn.y+CH/2, chx=Math.min(sx,ex)-30;
+        paths+=`<path data-a="${id}" data-b="${to}" data-w="1.5" data-form="1" data-c="${edgeStroke(false)}"${dm?' data-dim="1"':''} d="M${sx},${sy} H${chx} V${ey} H${ex}" fill="none" stroke-linejoin="round" stroke-linecap="round"
           stroke="${edgeStroke(hot)}" stroke-width="1.5" stroke-dasharray="5 5"${dm?' stroke-opacity=".16"':''}/>`;
-        paths+=`<text data-a="${id}" data-b="${to}" data-form="1" x="${fx+7}" y="${(fy1+fy2)/2+4}" font-size="10" fill="#8fa4c9"${dm?' fill-opacity=".3"':''}>形态</text>`;
+        paths+=`<text data-a="${id}" data-b="${to}" data-form="1" x="${chx-6}" y="${(sy+ey)/2+4}" font-size="10" text-anchor="end" fill="#8fa4c9"${dm?' fill-opacity=".3"':''}>形态</text>`;
         return;
       }
       paths+=`<path data-a="${id}" data-b="${to}" data-w="${hot?2:1.5}" data-c="${edgeStroke(hot)}"${dm?' data-dim="1"':''} d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none"

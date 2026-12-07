@@ -63,6 +63,7 @@ Push to `main` and GitHub Actions publishes to Pages (set Source to **GitHub Act
 
 - Fixed the drawer header collapsing on itself when the panel is dragged narrow: the language group covered the tab bar and the prev/next buttons were pushed out of view
 - Header and tab bar now share a single sticky block, so scrolling or resizing keeps one layer instead of two competing ones; the compact layout now kicks in below 750px instead of 720px
+- In the lineage view the dashed form-switch link used to run down the column centre and got hidden behind sibling cards; it now takes a bracket-shaped detour on the left of the column, so it stays visible and the "form" label moves with it
 - Version unchanged (still v1.11.14)
 
 
