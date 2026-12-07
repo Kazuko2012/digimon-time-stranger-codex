@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta http-equiv="Pragma" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>数码宝贝物语 时空异客 · 全数码兽图鉴与进化谱系</title>
 <style>
@@ -1411,7 +1413,7 @@ body.dxn .dhead{margin-top:8px}
   .dstick{padding:38px 12px 2px}
   .dback{z-index:13;top:5px}
   .dtop{top:4px}
-  .dstick .dnav{padding:0!important}
+  .dstick .dnav{padding:0 84px 0 0!important}
   #dbody{padding-top:6px!important}
 }
 /* 工具按钮必须压在固定头部之上 */
@@ -2372,10 +2374,10 @@ function openDrawer(n, keepDL){
     const dbx=$('#dbody');
     const drO=$('#drawer');
     /* 顶栏放到滚动容器之外：固定头部不参与滚动，Safari 下也不会出现“透明区/内容透出” */
-    const oldStick=drO?drO.querySelector(':scope > .dstick'):null; if(oldStick) oldStick.remove();
+    const oldStick=drO?(drO.querySelector('#dstick')||drO.querySelector('.dstick')):null; if(oldStick) oldStick.remove();
     const barS=dbx.querySelector('#dtabbar');
     if(drO && barS){
-      const stick=document.createElement('div'); stick.className='dstick';
+      const stick=document.createElement('div'); stick.className='dstick'; stick.id='dstick';
       drO.insertBefore(stick, dbx);
       stick.appendChild(nav); stick.appendChild(barS);
       barS.style.top='';
