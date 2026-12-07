@@ -169,7 +169,7 @@ body.light .ghbtn:hover{border-color:var(--cyan);color:#0d2a44}
 body.light .dhnd::after{background:rgba(15,131,184,.35)}
 body.light .dhnd:hover::after,body.light .dhnd:active::after{background:rgba(15,131,184,.9)}
 body.dw-drag,body.dw-drag *{cursor:col-resize!important;user-select:none!important}
-.dview{position:fixed;top:13px;right:104px;z-index:71;display:none;gap:6px}
+.dview{position:fixed;top:6px;right:104px;z-index:71;display:none;gap:6px}
 .dview.on{display:flex}
 .dview button{height:30px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);
   color:#cfe0ff;font-size:12px;font-family:inherit;cursor:pointer;line-height:1;transition:background .15s,color .15s,border-color .15s}
@@ -179,7 +179,7 @@ body.light .dview button{background:#fff;color:#33465f;border-color:rgba(15,131,
 body.light .dview button:hover{background:rgba(15,131,184,.08);color:#0b2233}
 body.light .dview button.on{border-color:rgba(15,131,184,.65);background:rgba(15,131,184,.12);color:#0b4a68}
 
-.dtop{position:sticky;top:10px;height:0;display:flex;justify-content:flex-end;gap:8px;z-index:6;pointer-events:none;margin-right:-6px}
+.dtop{position:absolute;top:6px;right:16px;height:0;display:flex;justify-content:flex-end;gap:8px;z-index:12;pointer-events:none;margin-right:0}
 .dtop>*{pointer-events:auto}
 .dclose{position:static;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);
   background:rgba(255,255,255,.04);color:#cfe0ff;cursor:pointer;font-size:16px;line-height:1;font-family:inherit}
@@ -1374,9 +1374,10 @@ body.light .badge{filter:none}
 }
 
 /* —— 详情抽屉吸顶块：顶栏与分页条共用一层，滚动或拖窄都不再互相覆盖 —— */
-.dstick{position:sticky;top:0;z-index:7;padding:0;margin:0 0 8px;background:var(--bg2)}
-body.light .dstick{background:rgba(255,255,255,.97);backdrop-filter:blur(var(--blur-2))}
-.dstick .dnav{position:static!important;background:transparent!important;backdrop-filter:none!important;border-bottom:0!important;margin:0 0 8px!important}
+/* 抽屉固定头部：独立于滚动区，始终占位，不透明，不遮挡也不浪费高度 */
+.dstick{position:relative;top:auto;z-index:7;flex:none;padding:6px 22px 2px;margin:0;background:var(--bg2);border-bottom:1px solid rgba(120,160,220,.10)}
+body.light .dstick{background:#fff;border-bottom-color:rgba(15,131,184,.12)}
+.dstick .dnav{position:static!important;background:transparent!important;backdrop-filter:none!important;border-bottom:0!important;margin:0 0 4px!important;padding:0 206px 0 0!important}
 .dstick .dtabbar{position:static!important;background:transparent!important;backdrop-filter:none!important;padding:0!important;margin:0!important}
 /* —— 手机：语言组并入导航同一行（箭头｜序数｜箭头｜语言），再省一行 —— */
 @media (max-width:640px){
@@ -1386,16 +1387,37 @@ body.light .dstick{background:rgba(255,255,255,.97);backdrop-filter:blur(var(--b
   .dnav .dlang{align-self:center!important;order:9!important;margin-left:2px!important;flex:0 0 auto}
   .dnav .dlang button{padding:6px 6px;font-size:10.5px}
 }
-/* —— 窄抽屉顶栏压缩：语言组移到工具行左侧空白处，导航只占一行，省掉一整行 —— */
-body.dxn .dnav{padding:42px 6px 0 0!important;flex-wrap:wrap!important;gap:0!important;align-items:center!important;position:relative!important}
-body.dxn .dnav .dnrow{flex:1 1 100%;min-width:0;flex-wrap:nowrap;justify-content:space-between;gap:4px}
-body.dxn .dnav .dnrow #dprev,body.dxn .dnav .dnrow #dnext{flex:0 0 auto;height:32px;padding:0 12px}
-body.dxn .dnav .dnrow .dnavpos{flex:1 1 auto;margin:0 4px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-body.dxn .dnav .dlang{position:absolute!important;left:0;top:5px;order:0;margin:0!important;padding:2px;gap:2px}
-body.dxn .dnav .dlang button{padding:6px 8px;font-size:11px}
-body.dxn .dstick{margin-bottom:6px}
+/* —— 窄抽屉顶栏：固定头部内单行排列（上一只/序数/下一只 + 语言），不再留整行空白 —— */
+body.dxn .dnav{padding:0 206px 0 0!important;flex-wrap:nowrap!important;gap:8px!important;align-items:center!important;position:relative!important}
+body.dxn .dnav .dnrow{flex:1 1 auto;min-width:0;flex-wrap:nowrap;justify-content:space-between;gap:4px}
+body.dxn .dnav .dnrow #dprev,body.dxn .dnav .dnrow #dnext{flex:0 0 auto;height:30px;padding:0 10px}
+body.dxn .dnav .dnrow .tx{display:none}
+body.dxn .dnav .dnrow .dnavpos{flex:1 1 auto;margin:0 2px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.dxn .dnav .dlang{position:static!important;order:4;margin-left:auto!important;flex:0 0 auto;padding:2px;gap:2px}
+body.dxn .dnav .dlang button{padding:5px 7px;font-size:11px}
+body.dxn .dstick{margin-bottom:0}
 body.dxn .dtabbar button{height:30px}
 body.dxn .dhead{margin-top:8px}
+/* —— 手机：语言组并入导航同一行（箭头｜序数｜箭头｜语言），再省一行 —— */
+@media (max-width:640px){
+  .dnav{flex-wrap:nowrap!important;justify-content:space-between!important;padding:2px 0 6px!important;gap:4px!important}
+  .dnav .dnrow{flex:1 1 auto!important;width:auto!important;min-width:0;justify-content:flex-start!important;gap:4px!important}
+  .dnav .dnrow .dnavpos{flex:1 1 auto;text-align:center;margin:0 2px}
+  .dnav .dlang{align-self:center!important;order:9!important;margin-left:2px!important;flex:0 0 auto}
+  .dnav .dlang button{padding:6px 6px;font-size:10.5px}
+}
+/* —— 手机：固定头部上方留出「返回」与工具行；滚动区不再预留空白 —— */
+@media(max-width:640px){
+  .dstick{padding:38px 12px 2px}
+  .dback{z-index:13;top:5px}
+  .dtop{top:4px}
+  .dstick .dnav{padding:0!important}
+  #dbody{padding-top:6px!important}
+}
+/* 工具按钮必须压在固定头部之上 */
+.dtop{z-index:14!important}
+.dview{z-index:14!important}
+.dback{z-index:15!important}
 /* —— 手机端路线查询：选中卡片与每一步卡片放大，图标/字号不再偏小 —— */
 @media(max-width:640px){
   .ppick .pk{padding:10px 12px;gap:10px}
@@ -2348,14 +2370,17 @@ function openDrawer(n, keepDL){
       +'<span class="dnavpos">'+tPos+'</span>'
       +'<button id="dnext" type="button"'+(oi<0||oi>=order.length-1?' disabled':'')+'><span class="tx">'+tNext+'</span><span class="ar">›</span></button></div>'+dlgHtml;
     const dbx=$('#dbody');
-    dbx.prepend(nav);
-    const barS=$('#dtabbar');
-    if(barS){
-      /* 顶栏与分页条放进同一个吸顶块：两者不再各自 sticky，避免滚动/变窄时互相压住 */
+    const drO=$('#drawer');
+    /* 顶栏放到滚动容器之外：固定头部不参与滚动，Safari 下也不会出现“透明区/内容透出” */
+    const oldStick=drO?drO.querySelector(':scope > .dstick'):null; if(oldStick) oldStick.remove();
+    const barS=dbx.querySelector('#dtabbar');
+    if(drO && barS){
       const stick=document.createElement('div'); stick.className='dstick';
-      dbx.insertBefore(stick, nav);
+      drO.insertBefore(stick, dbx);
       stick.appendChild(nav); stick.appendChild(barS);
       barS.style.top='';
+    } else {
+      dbx.prepend(nav);
     }
     const step=k=>{const t=order[oi+k]; if(t) openDrawer(t.n);};
     $('#dprev').onclick=()=>step(-1); $('#dnext').onclick=()=>step(1);

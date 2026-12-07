@@ -66,6 +66,7 @@ Push to `main` and GitHub Actions publishes to Pages (set Source to **GitHub Act
 - In the lineage view the dashed form-switch link used to run down the column centre and got hidden behind sibling cards; it now takes a bracket-shaped detour on the left of the column, so it stays visible and the "form" label moves with it
 - Drawer header got denser: in a narrow drawer the language switch moves up beside the tool buttons and the pager keeps a single row; on phones the language pills sit inline with Prev/Next, saving a whole row
 - On mobile the route finder's start/end cards and each step card were enlarged: icons 36→46px, names 13→15px, condition lines bumped up; the compact long-route layout scales up a notch too
+- The drawer header is now a real fixed header outside the scroll container: no more transparent band at the top, content bleeding through, or Safari misalignment; it is just one nav row plus one tab row, with fold/full/copy/close sitting on the same line
 - Version unchanged (still v1.11.14)
 
 
