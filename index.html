@@ -1378,6 +1378,24 @@ body.light .badge{filter:none}
 body.light .dstick{background:rgba(255,255,255,.97);backdrop-filter:blur(var(--blur-2))}
 .dstick .dnav{position:static!important;background:transparent!important;backdrop-filter:none!important;border-bottom:0!important;margin:0 0 8px!important}
 .dstick .dtabbar{position:static!important;background:transparent!important;backdrop-filter:none!important;padding:0!important;margin:0!important}
+/* —— 手机：语言组并入导航同一行（箭头｜序数｜箭头｜语言），再省一行 —— */
+@media (max-width:640px){
+  .dnav{flex-wrap:nowrap!important;justify-content:space-between!important;padding:2px 0 6px!important;gap:4px!important}
+  .dnav .dnrow{flex:1 1 auto!important;width:auto!important;min-width:0;justify-content:flex-start!important;gap:4px!important}
+  .dnav .dnrow .dnavpos{flex:1 1 auto;text-align:center;margin:0 2px}
+  .dnav .dlang{align-self:center!important;order:9!important;margin-left:2px!important;flex:0 0 auto}
+  .dnav .dlang button{padding:6px 6px;font-size:10.5px}
+}
+/* —— 窄抽屉顶栏压缩：语言组移到工具行左侧空白处，导航只占一行，省掉一整行 —— */
+body.dxn .dnav{padding:42px 6px 0 0!important;flex-wrap:wrap!important;gap:0!important;align-items:center!important;position:relative!important}
+body.dxn .dnav .dnrow{flex:1 1 100%;min-width:0;flex-wrap:nowrap;justify-content:space-between;gap:4px}
+body.dxn .dnav .dnrow #dprev,body.dxn .dnav .dnrow #dnext{flex:0 0 auto;height:32px;padding:0 12px}
+body.dxn .dnav .dnrow .dnavpos{flex:1 1 auto;margin:0 4px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.dxn .dnav .dlang{position:absolute!important;left:0;top:5px;order:0;margin:0!important;padding:2px;gap:2px}
+body.dxn .dnav .dlang button{padding:6px 8px;font-size:11px}
+body.dxn .dstick{margin-bottom:6px}
+body.dxn .dtabbar button{height:30px}
+body.dxn .dhead{margin-top:8px}
 /* —— 图标圆角：只在显示层裁切，不动源图片文件 —— */
 img[width="112"]{border-radius:22%}
 .spic{border-radius:22%}
