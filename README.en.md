@@ -68,6 +68,7 @@ Push to `main` and GitHub Actions publishes to Pages (set Source to **GitHub Act
 - On mobile the route finder's start/end cards and each step card were enlarged: icons 36→46px, names 13→15px, condition lines bumped up; the compact long-route layout scales up a notch too
 - The drawer header is now a real fixed header outside the scroll container: no more transparent band at the top, content bleeding through, or Safari misalignment; it is just one nav row plus one tab row, with fold/full/copy/close sitting on the same line
 - Fixed the language switch colliding with the close button around 600px wide; the header now always reserves room for the tool buttons, and the page sends a no-cache header so browsers do not keep serving an old build
+- Fixed 641–900px layouts (tablet / half-screen windows, common on Retina Macs) where the Back button overlapped Prev, the language switch was pushed to a second row and the content started 56px too low; that range now uses the same single nav row + single tab row
 - Version unchanged (still v1.11.14)
 
 
