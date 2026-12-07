@@ -1396,6 +1396,23 @@ body.dxn .dnav .dlang button{padding:6px 8px;font-size:11px}
 body.dxn .dstick{margin-bottom:6px}
 body.dxn .dtabbar button{height:30px}
 body.dxn .dhead{margin-top:8px}
+/* —— 手机端路线查询：选中卡片与每一步卡片放大，图标/字号不再偏小 —— */
+@media(max-width:640px){
+  .ppick .pk{padding:10px 12px;gap:10px}
+  .ppick .pk img{width:40px;height:40px}
+  .ppick .pk .k1{font-size:15px}
+  .ppick .pk .k2{font-size:12px}
+  .pstep{padding:10px 12px;gap:11px}
+  .pstep img{width:46px;height:46px;border-radius:10px}
+  .pstep .tx b{font-size:15px}
+  .pstep .tx .cc{font-size:12.5px;line-height:1.5}
+  .pstep .idx{font-size:12px;width:26px;padding-top:5px}
+  .parrow{font-size:12px;margin:0 0 3px 36px}
+  .pres.compact .pstep{padding:8px 10px;gap:10px}
+  .pres.compact .pstep img{width:42px;height:42px}
+  .pres.compact .pstep .tx b{font-size:14.5px}
+  .pres.compact .pstep .tx .cc{font-size:12px}
+}
 /* —— 图标圆角：只在显示层裁切，不动源图片文件 —— */
 img[width="112"]{border-radius:22%}
 .spic{border-radius:22%}
