@@ -12,6 +12,31 @@
 
 > 只收录图鉴数据与查看工具，不含游戏程序、存档或破解内容。个人自用项目，免费、无广告、不收集数据。
 
+## 界面预览
+
+<table>
+<tr>
+<td width="50%"><img src="docs/preview/cards-light.jpg" alt="图鉴卡片"></td>
+<td width="50%"><img src="docs/preview/lineage-form.jpg" alt="进化谱系图"></td>
+</tr>
+<tr>
+<td><sub>图鉴卡片：476 只按成长阶段排列，卡面直接标出阶段、属性与可退化 / 可进化数</sub></td>
+<td><sub>进化谱系图：以选中的数码兽为中心展开全部祖先与后代，并列的多条进化链悬停时一起点亮</sub></td>
+</tr>
+<tr>
+<td><img src="docs/preview/drawer-fixed-header.jpg" alt="详情侧栏"></td>
+<td><img src="docs/preview/route-finder.jpg" alt="进化路线查询"></td>
+</tr>
+<tr>
+<td><sub>详情侧栏：顶栏为固定头部，滚动时没有透明带、内容不会透出</sub></td>
+<td><sub>进化路线查询：血狼兽 → 颅骨兽 5 步（含 1 步退化），每步标出方向、阶段与条件</sub></td>
+</tr>
+</table>
+
+<img src="docs/preview/cards-dark.jpg" alt="夜间主题" width="100%">
+
+夜间主题：深浅两套主题跟随系统，卡片、谱系图、详情侧栏同步切换。
+
 ## 30 秒上手
 
 打开链接 → 顶部搜索框输入中文名 / 日文名 / 编号（如 `亚古兽` `アグモン` `21`）→ 点卡片看详情，或切到「谱系图」看它在整个进化网络里的位置。手机同样可用。

@@ -12,6 +12,31 @@ An **offline field guide plus interactive evolution graph**: base stats, Lv.1 / 
 
 > Data and viewer code only — no game files, saves or cracks. A personal project: free, no ads, no tracking.
 
+## Screenshots
+
+<table>
+<tr>
+<td width="50%"><img src="docs/preview/cards-light.jpg" alt="Codex cards"></td>
+<td width="50%"><img src="docs/preview/lineage-form.jpg" alt="Evolution graph"></td>
+</tr>
+<tr>
+<td><sub>Codex grid: 476 Digimon ordered by stage, each card showing stage, attribute and evolve-from / evolve-to counts</sub></td>
+<td><sub>Lineage graph: expands every ancestor and descendant of the selected Digimon; parallel chains light up together on hover</sub></td>
+</tr>
+<tr>
+<td><img src="docs/preview/drawer-fixed-header.jpg" alt="Detail drawer"></td>
+<td><img src="docs/preview/route-finder.jpg" alt="Route finder"></td>
+</tr>
+<tr>
+<td><sub>Detail drawer: the header is a fixed block — no translucent band, no content bleeding through while scrolling</sub></td>
+<td><sub>Route finder: No.153 → No.316 in 5 steps (1 de-evolution), each step with direction, stage and conditions</sub></td>
+</tr>
+</table>
+
+<img src="docs/preview/cards-dark.jpg" alt="Dark theme" width="100%">
+
+Dark theme: both themes follow the system, switching cards, graph and drawer together.
+
 ## Quick start
 
 Open the link → type a name or number in the search box (`Agumon`, `アグモン`, `21`) → open a card, or switch to **Lineage** to see where it sits in the network. Works on phones too.

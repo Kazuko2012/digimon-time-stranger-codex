@@ -12,6 +12,31 @@
 
 > 収録しているのは図鑑データと閲覧ツールのみ。ゲーム本体・セーブ・解析物は含みません。個人利用のプロジェクトで、無料・広告なし・データ収集なしです。
 
+## スクリーンショット
+
+<table>
+<tr>
+<td width="50%"><img src="docs/preview/cards-light.jpg" alt="図鑑カード"></td>
+<td width="50%"><img src="docs/preview/lineage-form.jpg" alt="進化系統図"></td>
+</tr>
+<tr>
+<td><sub>図鑑カード：476 体を成長段階順に並べ、カード上に段階・属性・退化 / 進化先の数を表示</sub></td>
+<td><sub>進化系統図：選んだデジモンを中心に祖先と子孫をすべて展開、並列する進化ラインはホバーで同時に点灯</sub></td>
+</tr>
+<tr>
+<td><img src="docs/preview/drawer-fixed-header.jpg" alt="詳細パネル"></td>
+<td><img src="docs/preview/route-finder.jpg" alt="進化ルート検索"></td>
+</tr>
+<tr>
+<td><sub>詳細パネル：ヘッダーを固定化し、スクロール時の透過帯や内容の透けを解消</sub></td>
+<td><sub>進化ルート検索：No.153 → No.316 の 5 ステップ（退化 1 回）、各段の方向・段階・条件を表示</sub></td>
+</tr>
+</table>
+
+<img src="docs/preview/cards-dark.jpg" alt="ダークテーマ" width="100%">
+
+ダークテーマ：ライト / ダークは OS 設定に追従し、カード・系統図・詳細パネルが同時に切り替わります。
+
 ## 30 秒でわかる使い方
 
 リンクを開く → 上の検索欄に名前か番号（`アグモン` `Agumon` `21`）→ カードを開く、または「系統図」に切り替えて進化ネットワーク上の位置を見る。スマホでも使えます。
