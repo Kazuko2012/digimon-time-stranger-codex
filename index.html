@@ -3149,12 +3149,38 @@ function buildLineage(center, keepView){
       const x1=a.x+CW, y1=a.y+CH/2, x2=b.x, y2=b.y+CH/2, mx=(x1+x2)/2;
       const hot=(id===center||to===center) && !dm;
       if(isFormPair(id,to)){
-        /* 形态切换：走同列右侧的竖直通道（虚线 + 「形态」标签），避免被中间的卡片遮住 */
-        const up = (a.y<=b.y)?a:b, dn = (a.y<=b.y)?b:a;
-        const sx=up.x, sy=up.y+CH/2, ex=dn.x, ey=dn.y+CH/2, chx=Math.min(sx,ex)-30;
-        paths+=`<path data-a="${id}" data-b="${to}" data-w="1.5" data-form="1" data-c="${edgeStroke(false)}"${dm?' data-dim="1"':''} d="M${sx},${sy} H${chx} V${ey} H${ex}" fill="none" stroke-linejoin="round" stroke-linecap="round"
-          stroke="${edgeStroke(hot)}" stroke-width="1.5" stroke-dasharray="5 5"${dm?' stroke-opacity=".16"':''}/>`;
-        paths+=`<text data-a="${id}" data-b="${to}" data-form="1" x="${chx-6}" y="${(sy+ey)/2+4}" font-size="10" text-anchor="end" fill="#8fa4c9"${dm?' fill-opacity=".3"':''}>形态</text>`;
+        /* 形态切换不是进化关系，只用一段「同形态」短桥表示是同一只的另一种形态：
+           优先画在两卡之间的行间隙里（同列相邻），完全不碰左侧的进化实线进出口，避免被读成岔路；
+           若两卡之间隔了别的卡片，就退回列左侧通道并在跨实线处留豁口。 */
+        const upA = (a.y<=b.y)?a:b, dnA = (a.y<=b.y)?b:a;
+        const upId = (a.y<=b.y)?id:to, dnId = (a.y<=b.y)?to:id;
+        const fc=document.body.classList.contains('light')?'#7c5cf0':'#a98cf7';
+        const halo=document.body.classList.contains('light')?'#fff':'#0d1424';
+        const gapTop=upA.y+CH, gapBot=dnA.y;
+        const blocked=[...shown].some(n=>{ const p=pos[n]; if(!p||n===id||n===to) return false;
+          return Math.abs(p.x-upA.x)<20 && p.y>upA.y+2 && p.y+CH<dnA.y; });
+        if(!blocked && gapBot-gapTop>=10 && gapBot-gapTop<=140){
+          /* 同列相邻：在两卡之间的行间隙里画一个「⊏」形小括号，贴住两卡的左侧边角，
+             整段都在间隙带内（不跨任何卡片中线上的进化实线），避免被读成进化岔路 */
+          const lx=Math.max(upA.x,dnA.x), bx=lx-12, my=(gapTop+gapBot)/2;
+          paths+=`<path data-a="${id}" data-b="${to}" data-w="1.5" data-form="1" data-c="${fc}"${dm?' data-dim="1"':''} d="M${lx},${gapTop} H${bx} V${gapBot} H${lx}" fill="none" stroke-linejoin="round" stroke-linecap="round"
+            stroke="${fc}" stroke-width="1.5" stroke-dasharray="2.5 3"${dm?' stroke-opacity=".16"':''}/>`;
+          paths+=`<circle data-a="${id}" data-b="${to}" data-form="1" cx="${lx}" cy="${gapTop}" r="2" fill="${fc}"${dm?' fill-opacity=".2"':''}/>
+            <circle data-a="${id}" data-b="${to}" data-form="1" cx="${lx}" cy="${gapBot}" r="2" fill="${fc}"${dm?' fill-opacity=".2"':''}/>`;
+          paths+=`<text data-a="${id}" data-b="${to}" data-form="1" x="${bx-5}" y="${my+3.2}" font-size="9" text-anchor="end" fill="${fc}" stroke="${halo}" stroke-width="3" paint-order="stroke"${dm?' fill-opacity=".3" stroke-opacity=".1"':''}>同形态</text>`;
+          return;
+        }
+        const off=16, sx=upA.x, sy=upA.y+off, ex=dnA.x, ey=dnA.y+off, chx=Math.min(sx,ex)-26;
+        const hasLeftParent=n=>((BY[n]&&BY[n].v)||[]).some(p=>shown.has(p)&&pos[p]&&pos[p].x<pos[n].x);
+        const hops=[upId,dnId].filter(hasLeftParent).map(n=>pos[n].y+CH/2).filter(y=>y>sy+9&&y<ey-9).sort((p,q)=>p-q);
+        let vseg=[[sy,ey]];
+        hops.forEach(hy=>{ const last=vseg[vseg.length-1]; if(!last) return; vseg.pop(); vseg.push([last[0],hy-5]); vseg.push([hy+5,last[1]]); });
+        const dpath=[`M${sx},${sy} H${chx}`].concat(vseg.map(([s,e])=>`M${chx},${s} V${e}`)).concat([`M${chx},${ey} H${ex}`]).join(' ');
+        paths+=`<path data-a="${id}" data-b="${to}" data-w="1.4" data-form="1" data-c="${fc}"${dm?' data-dim="1"':''} d="${dpath}" fill="none" stroke-linejoin="round" stroke-linecap="round"
+          stroke="${fc}" stroke-width="1.4" stroke-dasharray="3 4"${dm?' stroke-opacity=".16"':''}/>`;
+        paths+=`<circle data-a="${id}" data-b="${to}" data-form="1" cx="${sx-3}" cy="${sy}" r="2.2" fill="${fc}"${dm?' fill-opacity=".2"':''}/>
+          <circle data-a="${id}" data-b="${to}" data-form="1" cx="${ex-3}" cy="${ey}" r="2.2" fill="${fc}"${dm?' fill-opacity=".2"':''}/>`;
+        paths+=`<text data-a="${id}" data-b="${to}" data-form="1" x="${chx-7}" y="${(sy+ey)/2+4}" font-size="10" text-anchor="end" fill="${fc}" stroke="${halo}" stroke-width="3" paint-order="stroke"${dm?' fill-opacity=".3" stroke-opacity=".1"':''}>同形态</text>`;
         return;
       }
       paths+=`<path data-a="${id}" data-b="${to}" data-w="${hot?2:1.5}" data-c="${edgeStroke(hot)}"${dm?' data-dim="1"':''} d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none"
